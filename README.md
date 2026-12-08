@@ -215,11 +215,11 @@ Everything of ours is in this repo. It needs these from outside:
 
 | What | Used for | Where it lives |
 |---|---|---|
-| `melfa_description` (from `melfa_ros2_driver`, humble branch; only this package is built, nothing in it is edited) | MELFA RV-4FRL URDF and STL meshes | e.g. `~/melfa_ws`, source it before the GUI import and before `rv4frl_sim.launch.py` |
+| `melfa_description` | MELFA RV-4FRL URDF and STL meshes | **Included**: `src/melfa_description` holds the RV-4FRL files copied unmodified from `melfa_ros2_driver` (Apache-2.0, see its NOTICE.md). No melfa clone needed; it builds with `colcon build` |
 | `xarm_description`, `xarm_controller`, `uf_ros_lib` (`xarm_ros2`, branch `jazzy`, https://github.com/xArm-Developer/xarm_ros2) | xArm6 path: its MoveIt/sim launches and meshes | `~/xarm_ws`; not needed for the MELFA in the GUI |
 | ROS 2 Jazzy apt packages: `ros_gz_sim`, `ros_gz_bridge`, `gz_ros2_control`, `joint_trajectory_controller`, `joint_state_broadcaster`, `controller_manager`, `robot_state_publisher`, `rviz2`, MoveIt 2 (only for the MoveIt check) | simulation and control | `sudo apt install` or `rosdep install --from-paths src -i -y` |
 | Python: `gui/requirements.txt` / `gui/requirements-ros.txt` (PySide6, pyvista, pyvistaqt, numpy, pyyaml, ruckig) | GUI, sampler | `scripts/setup_ros_env.sh` and `pip install -r` |
 
-Vendor meshes are not committed (`robots/*/meshes/` is git-ignored): after cloning, re-run the importer in a shell where `melfa_description` is
-sourced (see gui/README.md, "MELFA RV-4FRL"). No path in the code points outside the workspace; the only absolute paths are examples in the docs.
+The GUI's imported copy of the meshes (`robots/*/meshes/`) is git-ignored: after cloning and `colcon build`, source the workspace and re-run the importer
+(see gui/README.md, "MELFA RV-4FRL"). xArm: `xarm_description` is 85 MB and the xArm path also needs `xarm_controller`/`uf_ros_lib`, so it is not copied. No path in the code points outside the workspace; the only absolute paths are examples in the docs.
 `print_sim/package.xml` lists the xArm and MELFA packages together, so `rosdep` wants both; drop the one you do not use if it complains.
