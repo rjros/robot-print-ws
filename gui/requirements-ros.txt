@@ -1,0 +1,8 @@
+# GUI inside the ROS Python environment (venv with --system-site-packages, Python 3.12 on Jazzy).
+# numpy is NOT installed here on purpose: the system numpy (1.x) that the ROS packages were built against must stay.
+PySide6
+pyvista
+pyvistaqt
+pyyaml
+numpy<2
+ruckig

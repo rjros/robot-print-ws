@@ -1,0 +1,59 @@
+# Robot profile: Mitsubishi MELFA RV-4FRL + MoveIt (melfa_ros2_driver, humble branch), fake hardware first.
+# Names read from melfa_rv4frl_moveit_config (rv4frl.srdf, moveit_controllers.yaml) and melfa_description (rv4frl_controllers.yaml,
+# rv4frl.hardware.xacro). base_frame: rv4frl_base is the SRDF chain base; if your robot_description has another root frame that is
+# fine, the tf tree reaches rv4frl_base from it. Check once with: ros2 run tf2_ros tf2_echo rv4frl_base rv4frl_default_tcp
+# No gripper: the nozzle is a tool offset on rv4frl_default_tcp (see tool_to_tip_rpy and the tool numbers in the GUI Setup tab).
+print_plan:
+  ros__parameters:
+    group_name: rv4frl
+    tip_link: rv4frl_default_tcp
+    base_frame: rv4frl_base
+    part_frame: part
+    pipeline_id: ompl
+    planner_id: ""
+    tool_to_tip_rpy: [0.0, 0.0, 0.0]
+    orientation_mode: vertical
+    fixed_yaw_ref: [1.0, 0.0, 0.0]
+    cartesian_step: 0.005
+    revolute_jump_threshold: 1.0
+    velocity_scale: 0.1
+    accel_scale: 0.1
+    use_contract_speed: true
+    speed_cap: 0.05
+    enforce_speed: true
+    travel_cartesian_max_dist: 0.05
+    planning_time: 5.0
+    start_layer: 0
+    max_layers: 0
+    continue_on_failure: true
+    execute: false
+    report_path: /tmp/print_plan_report.json
+    controller_name: rv4frl_controller      # FollowJointTrajectory action: /rv4frl_controller/follow_joint_trajectory
+    close_gripper: false
+
+ik_check:
+  ros__parameters:
+    group_name: rv4frl
+    tip_link: rv4frl_default_tcp
+    base_frame: rv4frl_base
+    part_frame: part
+    joint_names: [rv4frl_joint_1, rv4frl_joint_2, rv4frl_joint_3, rv4frl_joint_4, rv4frl_joint_5, rv4frl_joint_6]
+    # fallback limits (rad, from rv4frl.hardware.xacro); the node prefers move_group's robot_description
+    joint_lower: [-4.18879, -2.09440, 0.0, -3.49066, -2.09440, -6.28319]
+    joint_upper: [4.18879, 2.09440, 2.86234, 3.49066, 2.09440, 6.28319]
+    joint_vel: [3.14, 3.14, 3.14, 3.14, 3.14, 3.14]    # placeholder: set from the datasheet if the URDF has no velocity limits
+    orientation_mode: vertical
+    fixed_yaw_ref: [1.0, 0.0, 0.0]
+    tool_to_tip_rpy: [0.0, 0.0, 0.0]
+    start_layer: 0
+    max_layers: 2
+    ik_stride: 5
+    ik_timeout: 0.05
+    avoid_collisions: true
+    jump_threshold: 0.5
+    report_path: /tmp/print_ik_report.json
+    joints_path: /tmp/print_ik_joints.npz
+    printed_scene: below
+    printed_pad: 0.003
+    printed_simplify: 0.001
+    close_gripper: false

@@ -1,0 +1,67 @@
+# Robot profile: xArm6 + MoveIt (xarm_moveit_config, fake hardware). Names verified on the xarm_ros2 `jazzy` branch.
+# A new robot (real xArm, MELFA, CREWBO) = a new copy of this file. The node itself does not change.
+print_plan:
+  ros__parameters:
+    group_name: xarm6
+    tip_link: link_tcp
+    base_frame: world          # xArm URDF attaches link_base to `world`
+    part_frame: part           # published by print_viz (static tf world -> part)
+    pipeline_id: ompl
+    planner_id: ""             # "" = pipeline default (RRTConnect)
+
+    # contract tool frame -> robot tip link frame (rotation, roll pitch yaw in rad)
+    tool_to_tip_rpy: [0.0, 0.0, 0.0]
+    # vertical:  tool z straight down, constant yaw (planar printing with a symmetric nozzle). Default.
+    # fixed_yaw: keep the contract z axis but hold yaw constant. Contract z follows MESH normals, which are
+    #            tilted on coarse meshes (e.g. a cube), so this tilts the tool.
+    # contract:  follow the contract orientation exactly (tool yaw turns with the path)
+    orientation_mode: vertical
+    fixed_yaw_ref: [1.0, 0.0, 0.0]   # tool x direction in the part frame (vertical / fixed_yaw modes)
+
+    cartesian_step: 0.005            # m, interpolation step inside MoveIt
+    revolute_jump_threshold: 1.0     # rad, rejects IK flips in Cartesian paths (0 = off)
+    velocity_scale: 0.1              # joint velocity scaling 0..1
+    accel_scale: 0.1
+    use_contract_speed: true         # cap tip speed to the contract speed if MoveIt supports it
+    speed_cap: 0.05                  # m/s, never faster than this regardless of the contract
+    enforce_speed: true              # stretch print trajectories in time so the average tip speed = min(contract, cap)
+    travel_cartesian_max_dist: 0.05  # m, shorter travels try a straight line before free-space planning
+    planning_time: 5.0               # s per free-space plan
+
+    start_layer: 0                   # index in the sorted list of layers in the contract
+    max_layers: 0                    # 0 = all
+    continue_on_failure: true
+    execute: false                   # true = also run the planned trajectories (fake hardware: safe)
+    report_path: /tmp/print_plan_report.json
+    # simulation stand-in for the extruder: close the xArm gripper first, fingertips (link_tcp) = nozzle
+    close_gripper: true
+    gripper_joint: drive_joint
+    gripper_closed: 0.85
+
+# IK check of the sampled reference (ik_check_node). Sampler parameters can be set here too
+# (v_max, a_max, j_max, a_lat, corner_d, corner_angle_deg, section_max_len, ds, dt).
+ik_check:
+  ros__parameters:
+    group_name: xarm6
+    tip_link: link_tcp
+    base_frame: world
+    part_frame: part
+    joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+    orientation_mode: vertical
+    fixed_yaw_ref: [1.0, 0.0, 0.0]
+    tool_to_tip_rpy: [0.0, 0.0, 0.0]
+    start_layer: 0
+    max_layers: 2                 # 0 = all layers
+    ik_stride: 5                  # IK every 5th tick (20 Hz at dt = 0.01 s)
+    ik_timeout: 0.05
+    avoid_collisions: true
+    jump_threshold: 0.5           # rad between consecutive samples
+    report_path: /tmp/print_ik_report.json
+    joints_path: /tmp/print_ik_joints.npz
+    printed_scene: below          # below | all | off: printed layers as collision boxes (all = sanity test)
+    printed_pad: 0.003            # m, lateral margin around each printed bead
+    printed_simplify: 0.001       # m, tolerance when merging bead points into boxes
+    # simulation stand-in for the extruder: close the xArm gripper first, fingertips (link_tcp) = nozzle
+    close_gripper: true
+    gripper_joint: drive_joint
+    gripper_closed: 0.85

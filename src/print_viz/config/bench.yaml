@@ -1,0 +1,22 @@
+# Work table (bench) and where the part sits on it. Read directly by print_viz and the planning nodes
+# (not a ROS parameter file; the layout is kept so it reads the same way).
+# Table frame: origin at the centre of the top surface, x along the length. Lengths in metres.
+# The part's bounding-box centre is placed at (part_x, part_y) on the table, rotated by part_yaw_deg;
+# 0, 0 = centre of the table. Floats must keep their decimal point (0.0, not 0).
+bench:
+  ros__parameters:
+    table_length: 0.50        # along table x. 0.60 would start 5 cm from the arm base axis (may touch the base)
+    table_width: 0.40
+    table_height: 0.10        # table top is floor_z + table_height above the world origin
+    table_x: 0.50             # centre of the table top, world frame
+    table_y: 0.0
+    table_yaw_deg: 0.0
+    table_margin: 0.02        # keep-out border; the print area is the top minus this on every side
+    floor_z: 0.0
+    part_x: 0.0
+    part_y: 0.0
+    part_yaw_deg: 0.0
+    part_z: 0.0               # raise the part above the table top (gripper clearance in simulation)
+    max_part_height: 0.0      # 0 = no limit
+    table_collision: true     # add the table to the MoveIt planning scene
+    allow_outside_table: false   # true = only warn when the part does not fit
