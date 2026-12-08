@@ -1,0 +1,17 @@
+bench:
+  ros__parameters:
+    table_length: 0.5
+    table_width: 0.4
+    table_height: 0.1
+    table_x: 0.5
+    table_y: 0.0
+    table_yaw_deg: 0.0
+    table_margin: 0.02
+    floor_z: 0.0
+    part_x: 0.0
+    part_y: 0.0
+    part_yaw_deg: 0.0
+    part_z: 0.029
+    max_part_height: 0.0
+    table_collision: false
+    allow_outside_table: false

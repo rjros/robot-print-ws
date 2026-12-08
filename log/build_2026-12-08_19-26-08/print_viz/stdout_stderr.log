@@ -1,0 +1,28 @@
+running develop
+running egg_info
+creating print_viz.egg-info
+writing print_viz.egg-info/PKG-INFO
+writing dependency_links to print_viz.egg-info/dependency_links.txt
+writing entry points to print_viz.egg-info/entry_points.txt
+writing requirements to print_viz.egg-info/requires.txt
+writing top-level names to print_viz.egg-info/top_level.txt
+writing manifest file 'print_viz.egg-info/SOURCES.txt'
+reading manifest file 'print_viz.egg-info/SOURCES.txt'
+writing manifest file 'print_viz.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages/print-viz.egg-link (link to .)
+Installing marker_node script to /home/rjrosales/robot_print_ws/install/print_viz/lib/print_viz
+
+Installed /home/rjrosales/robot_print_ws/build/print_viz
+running symlink_data
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/ament_index
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/ament_index/resource_index
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/ament_index/resource_index/packages
+symbolically linking /home/rjrosales/robot_print_ws/build/print_viz/resource/print_viz -> /home/rjrosales/robot_print_ws/install/print_viz/share/ament_index/resource_index/packages
+symbolically linking /home/rjrosales/robot_print_ws/build/print_viz/package.xml -> /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/launch
+symbolically linking /home/rjrosales/robot_print_ws/build/print_viz/launch/print_viz.launch.py -> /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/launch
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/rviz
+symbolically linking /home/rjrosales/robot_print_ws/build/print_viz/rviz/print_viz.rviz -> /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/rviz
+creating /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/config
+symbolically linking /home/rjrosales/robot_print_ws/build/print_viz/config/bench.yaml -> /home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/config

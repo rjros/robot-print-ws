@@ -9,13 +9,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/base.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/base.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/base.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/base.STL"/>
       </geometry>
     </collision>
   </link>
@@ -24,13 +24,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/shoulder.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/shoulder.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/shoulder.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/shoulder.STL"/>
       </geometry>
     </collision>
   </link>
@@ -39,13 +39,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/upper_arm.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/upper_arm.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/upper_arm.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/upper_arm.STL"/>
       </geometry>
     </collision>
   </link>
@@ -54,13 +54,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/elbow.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/elbow.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/elbow.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/elbow.STL"/>
       </geometry>
     </collision>
   </link>
@@ -69,13 +69,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/forearm.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/forearm.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/forearm.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/forearm.STL"/>
       </geometry>
     </collision>
   </link>
@@ -84,13 +84,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/wrist.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/wrist.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/wrist.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/wrist.STL"/>
       </geometry>
     </collision>
   </link>
@@ -99,13 +99,13 @@
       <material name="white"/>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/hand_flange.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/hand_flange.STL"/>
       </geometry>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://melfa_description/meshes/rv4frl/hand_flange.STL"/>
+        <mesh filename="meshes/melfa_description/meshes/rv4frl/hand_flange.STL"/>
       </geometry>
     </collision>
   </link>

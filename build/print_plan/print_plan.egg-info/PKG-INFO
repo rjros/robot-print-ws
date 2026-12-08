@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: print-plan
+Version: 0.1.0
+Summary: Reachability / planning check for print-path contracts
+Maintainer: ricardo
+Maintainer-email: you@example.com
+License: MIT

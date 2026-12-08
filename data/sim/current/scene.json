@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "frame": "world = arm base",
+  "slide": {
+    "along": "width",
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "topic": "/table/slide/cmd_pos",
+    "joint": "slide",
+    "travel": 0.2
+  },
+  "base": {
+    "xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw": 0.0
+  },
+  "table": {
+    "center": [
+      0.5,
+      0.0,
+      0.05
+    ],
+    "yaw_deg": 0.0,
+    "top_z": 0.1,
+    "size": [
+      0.5,
+      0.4,
+      0.1
+    ]
+  },
+  "floor_z": 0.0,
+  "ground_z": 0.0,
+  "gravity": false,
+  "robot": {
+    "name": "rv4frl",
+    "joint_names": [
+      "rv4frl_joint_1",
+      "rv4frl_joint_2",
+      "rv4frl_joint_3",
+      "rv4frl_joint_4",
+      "rv4frl_joint_5",
+      "rv4frl_joint_6"
+    ],
+    "home": [
+      -8.664478562001439e-06,
+      0.18449921620620585,
+      2.059407124370446,
+      7.110069374007006e-07,
+      0.8976810031543573,
+      -9.637368306313783e-06
+    ],
+    "dof": 6,
+    "add_gripper": false,
+    "gripper": null
+  }
+}

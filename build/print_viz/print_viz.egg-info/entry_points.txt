@@ -1,0 +1,2 @@
+[console_scripts]
+marker_node = print_viz.marker_node:main

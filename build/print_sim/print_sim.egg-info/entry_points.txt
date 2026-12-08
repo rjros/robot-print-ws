@@ -1,0 +1,4 @@
+[console_scripts]
+mocap_sim = print_sim.mocap_sim:main
+servo_node = print_sim.servo_node:main
+table_slide = print_sim.table_slide:main

@@ -1,0 +1,31 @@
+running develop
+running egg_info
+creating print_plan.egg-info
+writing print_plan.egg-info/PKG-INFO
+writing dependency_links to print_plan.egg-info/dependency_links.txt
+writing entry points to print_plan.egg-info/entry_points.txt
+writing requirements to print_plan.egg-info/requires.txt
+writing top-level names to print_plan.egg-info/top_level.txt
+writing manifest file 'print_plan.egg-info/SOURCES.txt'
+reading manifest file 'print_plan.egg-info/SOURCES.txt'
+writing manifest file 'print_plan.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages/print-plan.egg-link (link to .)
+Installing ik_check_node script to /home/rjrosales/robot_print_ws/install/print_plan/lib/print_plan
+Installing plan_node script to /home/rjrosales/robot_print_ws/install/print_plan/lib/print_plan
+Installing tip_compare script to /home/rjrosales/robot_print_ws/install/print_plan/lib/print_plan
+Installing tip_trace_node script to /home/rjrosales/robot_print_ws/install/print_plan/lib/print_plan
+
+Installed /home/rjrosales/robot_print_ws/build/print_plan
+running symlink_data
+creating /home/rjrosales/robot_print_ws/install/print_plan/share/ament_index
+creating /home/rjrosales/robot_print_ws/install/print_plan/share/ament_index/resource_index
+creating /home/rjrosales/robot_print_ws/install/print_plan/share/ament_index/resource_index/packages
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/resource/print_plan -> /home/rjrosales/robot_print_ws/install/print_plan/share/ament_index/resource_index/packages
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/package.xml -> /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan
+creating /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/launch
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/launch/print_plan.launch.py -> /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/launch
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/launch/ik_check.launch.py -> /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/launch
+creating /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/config
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/config/xarm6.yaml -> /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/config
+symbolically linking /home/rjrosales/robot_print_ws/build/print_plan/config/rv4frl.yaml -> /home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/config

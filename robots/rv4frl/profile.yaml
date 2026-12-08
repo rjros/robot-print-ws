@@ -1,4 +1,3 @@
-# home = SRDF 'home' (tool pointing down, TCP 0.335, 0, 0.625). Meshes are not copied yet: re-run the importer on your machine (README).
 name: rv4frl
 label: Mitsubishi MELFA RV-4FRL
 urdf: robot.urdf
@@ -12,13 +11,12 @@ joint_names:
 - rv4frl_joint_5
 - rv4frl_joint_6
 home:
-- 0.0
-- 0.0
-- 1.5708
-- 0.0
-- 1.5708
-- 0.0
+- -8.664478562001439e-06
+- 0.18449921620620585
+- 2.059407124370446
+- 7.110069374007006e-07
+- 0.8976810031543573
+- -9.637368306313783e-06
 gripper_joint: null
 gripper_closed: 0.0
 base_clearance_m: 0.2
-controller_action: /rv4frl_controller/follow_joint_trajectory

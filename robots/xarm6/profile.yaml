@@ -1,0 +1,28 @@
+name: xarm6
+label: xarm6
+urdf: robot.urdf
+base_link: link_base
+tip_link: link_eef
+joint_names:
+- joint1
+- joint2
+- joint3
+- joint4
+- joint5
+- joint6
+home:
+- -2.8291654573016135e-06
+- -0.44400843443187016
+- -0.7609362073505912
+- 7.867166641774731e-06
+- 1.2048692281782678
+- -5.644421979120836e-06
+gripper_joint: null
+gripper_closed: 0.0
+base_clearance_m: 0.2
+tool:
+  link_radius: 0.005
+  body_radius: 0.005
+  nozzle_radius: 0.008
+  nozzle_length: 0.005
+  margin: 0.0005

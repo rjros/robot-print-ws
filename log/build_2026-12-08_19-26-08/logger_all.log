@@ -1,0 +1,404 @@
+[0.040s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[0.040s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=32, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x73a5e6a692b0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x73a5e6a375f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x73a5e6a375f0>>)
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.056s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.056s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/rjrosales/robot_print_ws'
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.056s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['ignore', 'ignore_ament_install']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'ignore'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'ignore_ament_install'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['colcon_pkg']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'colcon_pkg'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['colcon_meta']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'colcon_meta'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['ros']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'ros'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['cmake', 'python']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'cmake'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'python'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extensions ['python_setup_py']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data) by extension 'python_setup_py'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['ignore', 'ignore_ament_install']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'ignore'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'ignore_ament_install'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['colcon_pkg']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'colcon_pkg'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['colcon_meta']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'colcon_meta'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['ros']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'ros'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['cmake', 'python']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'cmake'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'python'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extensions ['python_setup_py']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/benches) by extension 'python_setup_py'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['ignore', 'ignore_ament_install']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'ignore'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'ignore_ament_install'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['colcon_pkg']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'colcon_pkg'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['colcon_meta']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'colcon_meta'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['ros']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'ros'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['cmake', 'python']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'cmake'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'python'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extensions ['python_setup_py']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/contracts) by extension 'python_setup_py'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['ignore', 'ignore_ament_install']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'ignore'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'ignore_ament_install'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['colcon_pkg']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'colcon_pkg'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['colcon_meta']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'colcon_meta'
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['ros']
+[0.067s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(data/shapes) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['ignore', 'ignore_ament_install']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ignore'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ignore_ament_install'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['colcon_pkg']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'colcon_pkg'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['colcon_meta']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'colcon_meta'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['ros']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['ignore', 'ignore_ament_install']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'ignore'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'ignore_ament_install'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['colcon_pkg']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'colcon_pkg'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['colcon_meta']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'colcon_meta'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['ros']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(docs/images) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['ignore', 'ignore_ament_install']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'ignore'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'ignore_ament_install'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['colcon_pkg']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'colcon_pkg'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['colcon_meta']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'colcon_meta'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['ros']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['ignore', 'ignore_ament_install']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'ignore'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'ignore_ament_install'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['colcon_pkg']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'colcon_pkg'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['colcon_meta']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'colcon_meta'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['ros']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/print_gui) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['ignore', 'ignore_ament_install']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'ignore'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'ignore_ament_install'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['colcon_pkg']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'colcon_pkg'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['colcon_meta']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'colcon_meta'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['ros']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'ros'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['cmake', 'python']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'cmake'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'python'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extensions ['python_setup_py']
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(gui/test) by extension 'python_setup_py'
+[0.068s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore_ament_install'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_pkg']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_pkg'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_meta']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_meta'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ros']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ros'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['cmake', 'python']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'cmake'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['python_setup_py']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python_setup_py'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'ignore_ament_install'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['colcon_pkg']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'colcon_pkg'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['colcon_meta']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'colcon_meta'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['ros']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'ros'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['cmake', 'python']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'cmake'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'python'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extensions ['python_setup_py']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(slicer) by extension 'python_setup_py'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extensions ['ignore', 'ignore_ament_install']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extension 'ignore'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extension 'ignore_ament_install'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extensions ['colcon_pkg']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extension 'colcon_pkg'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extensions ['colcon_meta']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extension 'colcon_meta'
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extensions ['ros']
+[0.069s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_plan) by extension 'ros'
+[0.071s] DEBUG:colcon.colcon_core.package_identification:Package 'src/print_plan' with type 'ros.ament_python' and name 'print_plan'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extensions ['ignore', 'ignore_ament_install']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extension 'ignore'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extension 'ignore_ament_install'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extensions ['colcon_pkg']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extension 'colcon_pkg'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extensions ['colcon_meta']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extension 'colcon_meta'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extensions ['ros']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_sim) by extension 'ros'
+[0.071s] DEBUG:colcon.colcon_core.package_identification:Package 'src/print_sim' with type 'ros.ament_python' and name 'print_sim'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extensions ['ignore', 'ignore_ament_install']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extension 'ignore'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extension 'ignore_ament_install'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extensions ['colcon_pkg']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extension 'colcon_pkg'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extensions ['colcon_meta']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extension 'colcon_meta'
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extensions ['ros']
+[0.071s] Level 1:colcon.colcon_core.package_identification:_identify(src/print_viz) by extension 'ros'
+[0.071s] DEBUG:colcon.colcon_core.package_identification:Package 'src/print_viz' with type 'ros.ament_python' and name 'print_viz'
+[0.071s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.071s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.071s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.071s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.071s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.079s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.079s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.080s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/rjrosales/robot_print_ws/install/print_sim' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.080s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/rjrosales/robot_print_ws/install/print_plan' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.080s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/rjrosales/robot_print_ws/install/print_viz' in the environment variable AMENT_PREFIX_PATH doesn't exist
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 15 installed packages in /home/rjrosales/melfa_ros2_driver/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 12 installed packages in /home/rjrosales/xarm_ws/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 6 installed packages in /home/rjrosales/mavros_ws/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 4 installed packages in /home/rjrosales/health_monitor_ws/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 9 installed packages in /home/rjrosales/grasping_swarm_ws/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rjrosales/powerline_ws/install
+[0.081s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rjrosales/ros2_px4/install
+[0.082s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 1 installed packages in /home/rjrosales/px4_ros_uxrce_dds_ws/install
+[0.082s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 0 installed packages in /home/rjrosales/robot_print_ws/install
+[0.082s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 414 installed packages in /opt/ros/jazzy
+[0.083s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_target' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_clean_cache' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_clean_first' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'cmake_force_configure' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'ament_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'catkin_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_viz' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.103s] DEBUG:colcon.colcon_core.verb:Building package 'print_viz' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rjrosales/robot_print_ws/build/print_viz', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rjrosales/robot_print_ws/install/print_viz', 'merge_install': False, 'path': '/home/rjrosales/robot_print_ws/src/print_viz', 'symlink_install': True, 'test_result_base': None}
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_target' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_clean_cache' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_clean_first' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'cmake_force_configure' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'ament_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'catkin_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_plan' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.103s] DEBUG:colcon.colcon_core.verb:Building package 'print_plan' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rjrosales/robot_print_ws/build/print_plan', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rjrosales/robot_print_ws/install/print_plan', 'merge_install': False, 'path': '/home/rjrosales/robot_print_ws/src/print_plan', 'symlink_install': True, 'test_result_base': None}
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_target' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_clean_cache' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_clean_first' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'cmake_force_configure' from command line to 'False'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'ament_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'catkin_cmake_args' from command line to 'None'
+[0.103s] Level 5:colcon.colcon_core.verb:set package 'print_sim' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.104s] DEBUG:colcon.colcon_core.verb:Building package 'print_sim' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rjrosales/robot_print_ws/build/print_sim', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rjrosales/robot_print_ws/install/print_sim', 'merge_install': False, 'path': '/home/rjrosales/robot_print_ws/src/print_sim', 'symlink_install': True, 'test_result_base': None}
+[0.104s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.104s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.104s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rjrosales/robot_print_ws/src/print_viz' with build type 'ament_python'
+[0.104s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_viz', 'ament_prefix_path')
+[0.105s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.105s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/ament_prefix_path.ps1'
+[0.105s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/ament_prefix_path.dsv'
+[0.105s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/ament_prefix_path.sh'
+[0.106s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.106s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.193s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rjrosales/robot_print_ws/src/print_viz'
+[0.193s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.193s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.412s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rjrosales/robot_print_ws/build/print_viz': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_viz/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_viz/build --no-deps symlink_data
+[0.641s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_viz', 'pythonpath_develop')
+[0.641s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rjrosales/robot_print_ws/build/print_viz' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_viz/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_viz/build --no-deps symlink_data
+[0.641s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_viz/share/print_viz/hook/pythonpath_develop.ps1'
+[0.642s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/build/print_viz/share/print_viz/hook/pythonpath_develop.dsv'
+[0.642s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_viz/share/print_viz/hook/pythonpath_develop.sh'
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz' for CMake module files
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz' for CMake config files
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz/lib'
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz/bin'
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz/lib/pkgconfig/print_viz.pc'
+[0.643s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages'
+[0.643s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_viz', 'pythonpath')
+[0.644s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/pythonpath.ps1'
+[0.644s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/pythonpath.dsv'
+[0.644s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/hook/pythonpath.sh'
+[0.644s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_viz/bin'
+[0.644s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(print_viz)
+[0.644s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/package.ps1'
+[0.645s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/package.dsv'
+[0.645s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/package.sh'
+[0.645s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/package.bash'
+[0.645s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_viz/share/print_viz/package.zsh'
+[0.645s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rjrosales/robot_print_ws/install/print_viz/share/colcon-core/packages/print_viz)
+[0.645s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rjrosales/robot_print_ws/src/print_plan' with build type 'ament_python'
+[0.646s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_plan', 'ament_prefix_path')
+[0.646s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/ament_prefix_path.ps1'
+[0.646s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/ament_prefix_path.dsv'
+[0.646s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/ament_prefix_path.sh'
+[0.646s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.646s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.737s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rjrosales/robot_print_ws/src/print_plan'
+[0.737s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.737s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.958s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rjrosales/robot_print_ws/build/print_plan': AMENT_PREFIX_PATH=/home/rjrosales/robot_print_ws/install/print_viz:/home/rjrosales/melfa_ros2_driver/install/melfa_rv8crl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv80fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv7frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv5as_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv2fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv13frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6frh5520_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6crh6020_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_io_controllers:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs:/home/rjrosales/melfa_ros2_driver/install/melfa_driver:/home/rjrosales/melfa_ros2_driver/install/melfa_description:/home/rjrosales/melfa_ros2_driver/install/melfa_bringup:/home/rjrosales/xarm_ws/install/xarm_planner:/home/rjrosales/xarm_ws/install/xarm_moveit_servo:/home/rjrosales/xarm_ws/install/xarm_moveit_config:/home/rjrosales/xarm_ws/install/xarm_gazebo:/home/rjrosales/xarm_ws/install/xarm_controller:/home/rjrosales/xarm_ws/install/xarm_api:/home/rjrosales/xarm_ws/install/xarm_sdk:/home/rjrosales/xarm_ws/install/xarm_msgs:/home/rjrosales/xarm_ws/install/xarm_description:/home/rjrosales/xarm_ws/install/mbot_demo:/home/rjrosales/xarm_ws/install/uf_ros_lib:/home/rjrosales/xarm_ws/install/realsense_gazebo_plugin:/home/rjrosales/robot_print_ws/install/print_sim:/home/rjrosales/robot_print_ws/install/print_plan:/home/rjrosales/mavros_ws/install/mavros_extras:/home/rjrosales/mavros_ws/install/mavros_examples:/home/rjrosales/mavros_ws/install/mavros:/home/rjrosales/mavros_ws/install/mavros_msgs:/home/rjrosales/mavros_ws/install/libmavconn:/home/rjrosales/health_monitor_ws/install/realsense_config:/home/rjrosales/health_monitor_ws/install/face_pose_openvino:/home/rjrosales/health_monitor_ws/install/face_orbit:/home/rjrosales/health_monitor_ws/install/body_pose_openvino:/home/rjrosales/powerline_ws/install/waypoint_nav_py:/home/rjrosales/powerline_ws/install/face_orbit:/home/rjrosales/grasping_swarm_ws/install/hkr_swarm:/home/rjrosales/grasping_swarm_ws/install/hkr_bringup:/home/rjrosales/grasping_swarm_ws/install/hkr_control_manager:/home/rjrosales/grasping_swarm_ws/install/hkr_se3_controller:/home/rjrosales/grasping_swarm_ws/install/hkr_hw_api:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_interfaces:/home/rjrosales/grasping_swarm_ws/install/hkr_sim:/home/rjrosales/grasping_swarm_ws/install/hkr_control_utils:/home/rjrosales/ros2_px4/install/px4_ros_com:/home/rjrosales/ros2_px4/install/px4_msgs:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_plan/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_viz:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/xarm_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/uf_ros_lib/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_sim:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_plan:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_examples/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_msgs/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/body_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/waypoint_nav_py/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs/lib/python3.12/site-packages:/home/rjrosales/ros2_px4/install/px4_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_plan/build --no-deps symlink_data
+[1.187s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_plan', 'pythonpath_develop')
+[1.187s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_plan/share/print_plan/hook/pythonpath_develop.ps1'
+[1.187s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rjrosales/robot_print_ws/build/print_plan' returned '0': AMENT_PREFIX_PATH=/home/rjrosales/robot_print_ws/install/print_viz:/home/rjrosales/melfa_ros2_driver/install/melfa_rv8crl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv80fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv7frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv5as_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv2fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv13frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6frh5520_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6crh6020_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_io_controllers:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs:/home/rjrosales/melfa_ros2_driver/install/melfa_driver:/home/rjrosales/melfa_ros2_driver/install/melfa_description:/home/rjrosales/melfa_ros2_driver/install/melfa_bringup:/home/rjrosales/xarm_ws/install/xarm_planner:/home/rjrosales/xarm_ws/install/xarm_moveit_servo:/home/rjrosales/xarm_ws/install/xarm_moveit_config:/home/rjrosales/xarm_ws/install/xarm_gazebo:/home/rjrosales/xarm_ws/install/xarm_controller:/home/rjrosales/xarm_ws/install/xarm_api:/home/rjrosales/xarm_ws/install/xarm_sdk:/home/rjrosales/xarm_ws/install/xarm_msgs:/home/rjrosales/xarm_ws/install/xarm_description:/home/rjrosales/xarm_ws/install/mbot_demo:/home/rjrosales/xarm_ws/install/uf_ros_lib:/home/rjrosales/xarm_ws/install/realsense_gazebo_plugin:/home/rjrosales/robot_print_ws/install/print_sim:/home/rjrosales/robot_print_ws/install/print_plan:/home/rjrosales/mavros_ws/install/mavros_extras:/home/rjrosales/mavros_ws/install/mavros_examples:/home/rjrosales/mavros_ws/install/mavros:/home/rjrosales/mavros_ws/install/mavros_msgs:/home/rjrosales/mavros_ws/install/libmavconn:/home/rjrosales/health_monitor_ws/install/realsense_config:/home/rjrosales/health_monitor_ws/install/face_pose_openvino:/home/rjrosales/health_monitor_ws/install/face_orbit:/home/rjrosales/health_monitor_ws/install/body_pose_openvino:/home/rjrosales/powerline_ws/install/waypoint_nav_py:/home/rjrosales/powerline_ws/install/face_orbit:/home/rjrosales/grasping_swarm_ws/install/hkr_swarm:/home/rjrosales/grasping_swarm_ws/install/hkr_bringup:/home/rjrosales/grasping_swarm_ws/install/hkr_control_manager:/home/rjrosales/grasping_swarm_ws/install/hkr_se3_controller:/home/rjrosales/grasping_swarm_ws/install/hkr_hw_api:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_interfaces:/home/rjrosales/grasping_swarm_ws/install/hkr_sim:/home/rjrosales/grasping_swarm_ws/install/hkr_control_utils:/home/rjrosales/ros2_px4/install/px4_ros_com:/home/rjrosales/ros2_px4/install/px4_msgs:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_plan/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_viz:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/xarm_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/uf_ros_lib/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_sim:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_plan:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_examples/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_msgs/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/body_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/waypoint_nav_py/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs/lib/python3.12/site-packages:/home/rjrosales/ros2_px4/install/px4_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_plan/build --no-deps symlink_data
+[1.188s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/build/print_plan/share/print_plan/hook/pythonpath_develop.dsv'
+[1.188s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_plan/share/print_plan/hook/pythonpath_develop.sh'
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan' for CMake module files
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan' for CMake config files
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan/lib'
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan/bin'
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan/lib/pkgconfig/print_plan.pc'
+[1.188s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages'
+[1.188s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_plan', 'pythonpath')
+[1.188s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/pythonpath.ps1'
+[1.189s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/pythonpath.dsv'
+[1.189s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/hook/pythonpath.sh'
+[1.189s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_plan/bin'
+[1.189s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(print_plan)
+[1.189s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/package.ps1'
+[1.189s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/package.dsv'
+[1.189s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/package.sh'
+[1.189s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/package.bash'
+[1.190s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_plan/share/print_plan/package.zsh'
+[1.190s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rjrosales/robot_print_ws/install/print_plan/share/colcon-core/packages/print_plan)
+[1.190s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rjrosales/robot_print_ws/src/print_sim' with build type 'ament_python'
+[1.190s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_sim', 'ament_prefix_path')
+[1.190s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/ament_prefix_path.ps1'
+[1.190s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/ament_prefix_path.dsv'
+[1.190s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/ament_prefix_path.sh'
+[1.190s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.190s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.283s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rjrosales/robot_print_ws/src/print_sim'
+[1.283s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.283s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.506s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rjrosales/robot_print_ws/build/print_sim': AMENT_PREFIX_PATH=/home/rjrosales/robot_print_ws/install/print_plan:/home/rjrosales/robot_print_ws/install/print_viz:/home/rjrosales/melfa_ros2_driver/install/melfa_rv8crl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv80fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv7frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv5as_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv2fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv13frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6frh5520_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6crh6020_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_io_controllers:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs:/home/rjrosales/melfa_ros2_driver/install/melfa_driver:/home/rjrosales/melfa_ros2_driver/install/melfa_description:/home/rjrosales/melfa_ros2_driver/install/melfa_bringup:/home/rjrosales/xarm_ws/install/xarm_planner:/home/rjrosales/xarm_ws/install/xarm_moveit_servo:/home/rjrosales/xarm_ws/install/xarm_moveit_config:/home/rjrosales/xarm_ws/install/xarm_gazebo:/home/rjrosales/xarm_ws/install/xarm_controller:/home/rjrosales/xarm_ws/install/xarm_api:/home/rjrosales/xarm_ws/install/xarm_sdk:/home/rjrosales/xarm_ws/install/xarm_msgs:/home/rjrosales/xarm_ws/install/xarm_description:/home/rjrosales/xarm_ws/install/mbot_demo:/home/rjrosales/xarm_ws/install/uf_ros_lib:/home/rjrosales/xarm_ws/install/realsense_gazebo_plugin:/home/rjrosales/robot_print_ws/install/print_sim:/home/rjrosales/mavros_ws/install/mavros_extras:/home/rjrosales/mavros_ws/install/mavros_examples:/home/rjrosales/mavros_ws/install/mavros:/home/rjrosales/mavros_ws/install/mavros_msgs:/home/rjrosales/mavros_ws/install/libmavconn:/home/rjrosales/health_monitor_ws/install/realsense_config:/home/rjrosales/health_monitor_ws/install/face_pose_openvino:/home/rjrosales/health_monitor_ws/install/face_orbit:/home/rjrosales/health_monitor_ws/install/body_pose_openvino:/home/rjrosales/powerline_ws/install/waypoint_nav_py:/home/rjrosales/powerline_ws/install/face_orbit:/home/rjrosales/grasping_swarm_ws/install/hkr_swarm:/home/rjrosales/grasping_swarm_ws/install/hkr_bringup:/home/rjrosales/grasping_swarm_ws/install/hkr_control_manager:/home/rjrosales/grasping_swarm_ws/install/hkr_se3_controller:/home/rjrosales/grasping_swarm_ws/install/hkr_hw_api:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_interfaces:/home/rjrosales/grasping_swarm_ws/install/hkr_sim:/home/rjrosales/grasping_swarm_ws/install/hkr_control_utils:/home/rjrosales/ros2_px4/install/px4_ros_com:/home/rjrosales/ros2_px4/install/px4_msgs:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_plan:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_viz:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/xarm_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/uf_ros_lib/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_sim:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_examples/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_msgs/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/body_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/waypoint_nav_py/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs/lib/python3.12/site-packages:/home/rjrosales/ros2_px4/install/px4_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_sim/build --no-deps symlink_data
+[1.738s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_sim', 'pythonpath_develop')
+[1.739s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_sim/share/print_sim/hook/pythonpath_develop.ps1'
+[1.739s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rjrosales/robot_print_ws/build/print_sim' returned '0': AMENT_PREFIX_PATH=/home/rjrosales/robot_print_ws/install/print_plan:/home/rjrosales/robot_print_ws/install/print_viz:/home/rjrosales/melfa_ros2_driver/install/melfa_rv8crl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv80fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv7frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv5as_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv4fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv2fr_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rv13frl_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6frh5520_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_rh6crh6020_moveit_config:/home/rjrosales/melfa_ros2_driver/install/melfa_io_controllers:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs:/home/rjrosales/melfa_ros2_driver/install/melfa_driver:/home/rjrosales/melfa_ros2_driver/install/melfa_description:/home/rjrosales/melfa_ros2_driver/install/melfa_bringup:/home/rjrosales/xarm_ws/install/xarm_planner:/home/rjrosales/xarm_ws/install/xarm_moveit_servo:/home/rjrosales/xarm_ws/install/xarm_moveit_config:/home/rjrosales/xarm_ws/install/xarm_gazebo:/home/rjrosales/xarm_ws/install/xarm_controller:/home/rjrosales/xarm_ws/install/xarm_api:/home/rjrosales/xarm_ws/install/xarm_sdk:/home/rjrosales/xarm_ws/install/xarm_msgs:/home/rjrosales/xarm_ws/install/xarm_description:/home/rjrosales/xarm_ws/install/mbot_demo:/home/rjrosales/xarm_ws/install/uf_ros_lib:/home/rjrosales/xarm_ws/install/realsense_gazebo_plugin:/home/rjrosales/robot_print_ws/install/print_sim:/home/rjrosales/mavros_ws/install/mavros_extras:/home/rjrosales/mavros_ws/install/mavros_examples:/home/rjrosales/mavros_ws/install/mavros:/home/rjrosales/mavros_ws/install/mavros_msgs:/home/rjrosales/mavros_ws/install/libmavconn:/home/rjrosales/health_monitor_ws/install/realsense_config:/home/rjrosales/health_monitor_ws/install/face_pose_openvino:/home/rjrosales/health_monitor_ws/install/face_orbit:/home/rjrosales/health_monitor_ws/install/body_pose_openvino:/home/rjrosales/powerline_ws/install/waypoint_nav_py:/home/rjrosales/powerline_ws/install/face_orbit:/home/rjrosales/grasping_swarm_ws/install/hkr_swarm:/home/rjrosales/grasping_swarm_ws/install/hkr_bringup:/home/rjrosales/grasping_swarm_ws/install/hkr_control_manager:/home/rjrosales/grasping_swarm_ws/install/hkr_se3_controller:/home/rjrosales/grasping_swarm_ws/install/hkr_hw_api:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_interfaces:/home/rjrosales/grasping_swarm_ws/install/hkr_sim:/home/rjrosales/grasping_swarm_ws/install/hkr_control_utils:/home/rjrosales/ros2_px4/install/px4_ros_com:/home/rjrosales/ros2_px4/install/px4_msgs:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rjrosales/robot_print_ws/build/print_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_plan:/home/rjrosales/robot_print_ws/install/print_plan/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_viz:/home/rjrosales/robot_print_ws/install/print_viz/lib/python3.12/site-packages:/home/rjrosales/melfa_ros2_driver/install/melfa_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/xarm_msgs/lib/python3.12/site-packages:/home/rjrosales/xarm_ws/install/uf_ros_lib/lib/python3.12/site-packages:/home/rjrosales/robot_print_ws/build/print_sim:/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_examples/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros/lib/python3.12/site-packages:/home/rjrosales/mavros_ws/install/mavros_msgs/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/health_monitor_ws/install/body_pose_openvino/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/waypoint_nav_py/lib/python3.12/site-packages:/home/rjrosales/powerline_ws/install/face_orbit/lib/python3.12/site-packages:/home/rjrosales/grasping_swarm_ws/install/hkr_uav_msgs/lib/python3.12/site-packages:/home/rjrosales/ros2_px4/install/px4_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages VIRTUAL_ENV_PROMPT=(print_gui_ros) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rjrosales/robot_print_ws/build/print_sim/build --no-deps symlink_data
+[1.739s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/build/print_sim/share/print_sim/hook/pythonpath_develop.dsv'
+[1.739s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/build/print_sim/share/print_sim/hook/pythonpath_develop.sh'
+[1.739s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim' for CMake module files
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim' for CMake config files
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim/lib'
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim/bin'
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim/lib/pkgconfig/print_sim.pc'
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim/lib/python3.12/site-packages'
+[1.740s] Level 1:colcon.colcon_core.shell:create_environment_hook('print_sim', 'pythonpath')
+[1.740s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/pythonpath.ps1'
+[1.740s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/pythonpath.dsv'
+[1.740s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/hook/pythonpath.sh'
+[1.740s] Level 1:colcon.colcon_core.environment:checking '/home/rjrosales/robot_print_ws/install/print_sim/bin'
+[1.740s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(print_sim)
+[1.741s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/package.ps1'
+[1.741s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/package.dsv'
+[1.741s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/package.sh'
+[1.741s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/package.bash'
+[1.741s] INFO:colcon.colcon_core.shell:Creating package script '/home/rjrosales/robot_print_ws/install/print_sim/share/print_sim/package.zsh'
+[1.741s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rjrosales/robot_print_ws/install/print_sim/share/colcon-core/packages/print_sim)
+[1.741s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.741s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.741s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.741s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.744s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.744s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.744s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.754s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.754s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rjrosales/robot_print_ws/install/local_setup.ps1'
+[1.755s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rjrosales/robot_print_ws/install/_local_setup_util_ps1.py'
+[1.755s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rjrosales/robot_print_ws/install/setup.ps1'
+[1.756s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rjrosales/robot_print_ws/install/local_setup.sh'
+[1.756s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rjrosales/robot_print_ws/install/_local_setup_util_sh.py'
+[1.756s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rjrosales/robot_print_ws/install/setup.sh'
+[1.757s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rjrosales/robot_print_ws/install/local_setup.bash'
+[1.757s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rjrosales/robot_print_ws/install/setup.bash'
+[1.758s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rjrosales/robot_print_ws/install/local_setup.zsh'
+[1.758s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rjrosales/robot_print_ws/install/setup.zsh'

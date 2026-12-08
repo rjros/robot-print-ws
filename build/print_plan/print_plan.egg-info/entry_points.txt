@@ -1,0 +1,5 @@
+[console_scripts]
+ik_check_node = print_plan.ik_check_node:main
+plan_node = print_plan.plan_node:main
+tip_compare = print_plan.tip_trace_node:compare
+tip_trace_node = print_plan.tip_trace_node:main

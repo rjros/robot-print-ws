@@ -1,0 +1,1 @@
+controller_manager:geometry_msgs:gz_ros2_control:joint_state_broadcaster:joint_trajectory_controller:melfa_description:print_plan:print_viz:rclpy:robot_state_publisher:ros_gz_bridge:ros_gz_sim:sensor_msgs:std_msgs:std_srvs:tf2_msgs:trajectory_msgs:uf_ros_lib:xarm_controller:xarm_description
