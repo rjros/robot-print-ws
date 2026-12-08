@@ -48,6 +48,8 @@ def test_bench_yaml_roundtrip(tmp_path):
 
 def test_slice_command_uses_slicer_python():
     c = backend.slice_command("a.stl", "a.json", 3, 6)
+    assert c[-2:] == ["--spacing", "5"]
+    assert backend.slice_command("a.stl", "a.json", 3, 6, spacing_mm=2.5)[-2:] == ["--spacing", "2.5"]
     assert c[0] == paths.SLICER_PY and "--layer-height" in c and c[c.index("--layer-height") + 1] == "3"
 
 

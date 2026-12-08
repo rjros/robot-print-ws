@@ -29,9 +29,10 @@ def travel(a, b, lift, speed, dt):
     return _polyline([a, up, top, b], speed, dt)[1:]
 
 
-def build_timeline(contract, params, first=0, count=1, travel_speed=0.03, lift=0.01):
+def build_timeline(contract, params, first=0, count=1, travel_speed=0.03, lift=0.01, layer_hop=False, direct_dist=0.03):
     """contract: the loaded JSON dict. params: print_plan.sampler.SamplerParams (dt, speeds, ...). Layers are taken by index in
-    the sorted list of layers: `count` layers from `first` (0 = all the rest).
+    the sorted list of layers: `count` layers from `first` (0 = all the rest). Between paths the tool lifts by `lift`, travels over and lowers
+    (a z-hop). A change to the next layer within `direct_dist` (horizontal, m) goes straight to its first point instead, unless `layer_hop`.
     Returns dict(pos (N,3), deposit (N,), layer (N,), dt, duration). pos[0] is the hover point above the first path point."""
     from print_plan import sampler
     paths = sampler.load_paths(contract)
@@ -39,7 +40,7 @@ def build_timeline(contract, params, first=0, count=1, travel_speed=0.03, lift=0
     keep = set(layers[first:] if count <= 0 else layers[first:first + count])
     dt = params.dt
     pos, dep, lay = [], [], []
-    prev_end = None
+    prev_end, prev_layer = None, None
     for pa in paths:
         if pa["layer"] not in keep:
             continue
@@ -48,6 +49,10 @@ def build_timeline(contract, params, first=0, count=1, travel_speed=0.03, lift=0
         if prev_end is None:
             pre = np.array([P[0] + [0.0, 0.0, lift]])
             seg = _polyline([pre[0], P[0]], travel_speed, dt)
+        elif (not layer_hop and pa["layer"] != prev_layer
+              and float(np.linalg.norm(np.asarray(P[0], float)[:2] - np.asarray(prev_end, float)[:2])) <= direct_dist):
+            seg = _polyline([prev_end, P[0]], travel_speed, dt)[1:]        # layer change right above: no hop
+            pre = np.zeros((0, 3))
         else:
             seg = travel(prev_end, P[0], lift, travel_speed, dt)
             pre = np.zeros((0, 3))
@@ -56,7 +61,7 @@ def build_timeline(contract, params, first=0, count=1, travel_speed=0.03, lift=0
                 pos.append(np.asarray(arr))
                 dep.append(np.full(len(arr), d))
                 lay.append(np.full(len(arr), pa["layer"]))
-        prev_end = P[-1]
+        prev_end, prev_layer = P[-1], pa["layer"]
     if not pos:
         raise ValueError("no paths in layers %d.. (count %d)" % (first, count))
     pos = np.vstack(pos)

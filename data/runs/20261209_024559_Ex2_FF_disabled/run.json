@@ -1,0 +1,38 @@
+{
+  "feedforward": false,
+  "slide": "width",
+  "sphere_mode": "stay",
+  "path_mode": true,
+  "layers": [
+    0,
+    10
+  ],
+  "standoff_mm": 37.0,
+  "mocap_latency_ms": 0.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 45.0,
+    "travel_mm_s": 45.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "jog_program": "5:50@1.8s;",
+  "started": "2026-12-09 02:43:58",
+  "name": "Ex2_FF_disabled",
+  "reason": "path finished",
+  "rows": 11364,
+  "plot_error": null,
+  "rms_mm": 0.801,
+  "max_mm": 4.859,
+  "rms_xyz_mm": [
+    0.578,
+    0.431,
+    0.347
+  ],
+  "max_abs_xyz_mm": [
+    3.625,
+    1.257,
+    3.604
+  ]
+}

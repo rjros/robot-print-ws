@@ -1,0 +1,38 @@
+{
+  "feedforward": true,
+  "slide": "width",
+  "sphere_mode": "stay",
+  "path_mode": true,
+  "layers": [
+    0,
+    1
+  ],
+  "standoff_mm": 32.0,
+  "mocap_latency_ms": 0.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 45.0,
+    "travel_mm_s": 40.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "jog_program": "1:100@33s, 4:-100@75s",
+  "started": "2026-12-09 03:30:30",
+  "name": "",
+  "reason": "path finished",
+  "rows": 1498,
+  "plot_error": null,
+  "rms_mm": 0.937,
+  "max_mm": 4.693,
+  "rms_xyz_mm": [
+    0.669,
+    0.422,
+    0.501
+  ],
+  "max_abs_xyz_mm": [
+    3.579,
+    1.373,
+    3.686
+  ]
+}

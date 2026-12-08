@@ -1,0 +1,30 @@
+{
+  "feedforward": true,
+  "slide": "width",
+  "sphere_mode": "ride",
+  "path_mode": true,
+  "layers": [
+    0,
+    5
+  ],
+  "standoff_mm": 30.0,
+  "mocap_latency_ms": 0.0,
+  "layer_hop": false,
+  "started": "2026-12-09 00:31:35",
+  "name": "Servo Run Test",
+  "reason": "path finished",
+  "rows": 4476,
+  "plot_error": null,
+  "rms_mm": 0.738,
+  "max_mm": 4.957,
+  "rms_xyz_mm": [
+    0.463,
+    0.432,
+    0.378
+  ],
+  "max_abs_xyz_mm": [
+    1.059,
+    4.949,
+    4.408
+  ]
+}

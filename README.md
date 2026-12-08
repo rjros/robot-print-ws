@@ -21,8 +21,8 @@ scripts/           setup_slicer_env.sh, setup_ros_env.sh, aliases.zsh
 
 ## 1. One-time setup
 ```bash
-cp -r robot_print_ws ~/            # or unpack there
-cd ~/robot_print_ws
+git clone git@github.com:rjros/robot-print-ws.git ~/robot_print_ws     # clone INTO this folder name (the docs and aliases use it)
+cd ~/robot_print_ws                # cloned under another name? then `export PRINT_WS=<that folder>` (used by scripts/aliases.zsh)
 ./scripts/setup_slicer_env.sh      # slicer/.venv (Python 3.9, compas 1.17.9, compas_slicer 0.7.0)
 ./scripts/setup_ros_env.sh         # .venv for the ROS side (run in a fresh terminal)
 cat scripts/aliases.zsh >> ~/.zshrc && source ~/.zshrc
@@ -215,11 +215,61 @@ Everything of ours is in this repo. It needs these from outside:
 
 | What | Used for | Where it lives |
 |---|---|---|
-| `melfa_description` | MELFA RV-4FRL URDF and STL meshes | **Included**: `src/melfa_description` holds the RV-4FRL files copied unmodified from `melfa_ros2_driver` (Apache-2.0, see its NOTICE.md). No melfa clone needed; it builds with `colcon build` |
+| `melfa_description` (from `melfa_ros2_driver`, humble branch; only this package is built, nothing in it is edited) | MELFA RV-4FRL URDF and STL meshes | e.g. `~/melfa_ws`, source it before the GUI import and before `rv4frl_sim.launch.py` |
 | `xarm_description`, `xarm_controller`, `uf_ros_lib` (`xarm_ros2`, branch `jazzy`, https://github.com/xArm-Developer/xarm_ros2) | xArm6 path: its MoveIt/sim launches and meshes | `~/xarm_ws`; not needed for the MELFA in the GUI |
 | ROS 2 Jazzy apt packages: `ros_gz_sim`, `ros_gz_bridge`, `gz_ros2_control`, `joint_trajectory_controller`, `joint_state_broadcaster`, `controller_manager`, `robot_state_publisher`, `rviz2`, MoveIt 2 (only for the MoveIt check) | simulation and control | `sudo apt install` or `rosdep install --from-paths src -i -y` |
 | Python: `gui/requirements.txt` / `gui/requirements-ros.txt` (PySide6, pyvista, pyvistaqt, numpy, pyyaml, ruckig) | GUI, sampler | `scripts/setup_ros_env.sh` and `pip install -r` |
 
-The GUI's imported copy of the meshes (`robots/*/meshes/`) is git-ignored: after cloning and `colcon build`, source the workspace and re-run the importer
-(see gui/README.md, "MELFA RV-4FRL"). xArm: `xarm_description` is 85 MB and the xArm path also needs `xarm_controller`/`uf_ros_lib`, so it is not copied. No path in the code points outside the workspace; the only absolute paths are examples in the docs.
+Vendor meshes are not committed (`robots/*/meshes/` is git-ignored): after cloning, re-run the importer in a shell where `melfa_description` is
+sourced (see gui/README.md, "MELFA RV-4FRL"). No path in the code points outside the workspace; the only absolute paths are examples in the docs.
 `print_sim/package.xml` lists the xArm and MELFA packages together, so `rosdep` wants both; drop the one you do not use if it complains.
+
+Single-run figures (the GUI's `run.png`, or `plot_servo_run.py` with one log) also show the error components x, y, z next to the norm; z is the layer-height error.
+The three-run comparison keeps the norm only. `run.json` gains `rms_xyz_mm` and `max_abs_xyz_mm`.
+
+### Servo/mocap not starting?
+`rv4frl_sim.launch.py` starts `mocap_sim`, `table_slide` and `servo_node` only when the scene written by the GUI has a sliding table (`slide` in
+`data/sim/current/scene.json`) and the command has `servo:=true`. The launch now prints one `[print_sim]` line at the top saying which case it is
+(fixed-table scene / servo requested but no sliding table / sliding-table scene with mocap, slide profile and servo state). In the GUI: choose
+"table slides ...", tick the servo, press "Write scene and use it" and run the command it shows (an old command from the shell history uses the old scene).
+The table choice and the servo options are now remembered between GUI sessions (`gui/settings.json`, git-ignored).
+
+### Run types (Run tab)
+The Run tab starts with a **Run type** selector that shows only what that run needs and sets the scene options from it:
+**Quick path** (fixed table, open-loop job, no MoveIt), **Servo run** (sliding table + servo: table motion, feedforward, standoff, Engage/Release, Record,
+ride/stay spheres; the static case is the same run with the table left still), **MoveIt run** (plan_node; not available for the MELFA yet) and
+**Manual** (scene, home and ROS connection only). Layers, sphere on/off, diameter, spacing, tolerance, Clear and Test sphere are visible in every
+type except Manual. Writing the scene uses the run type: Servo run = sliding table + servo node, the others = fixed table. A line under the selector
+says when the running simulation was written for a different kind of scene (write it again and restart). The run type and the table axis are remembered.
+
+### Recording a quick path run
+With "Record the run" ticked, Run (quick path) logs `/joint_states` while the path executes and saves `data/runs/<time>_<name>/` in the same format as a servo run
+(`servo_log.csv`, `run.json`, `run.png`), so `plot_servo_run.py` and the comparison figure treat both alike. It is open loop, so the error is
+FK(commanded joint trajectory) minus FK(measured joints) at the tool point: the controller/plant tracking error, without the IK residual of the planned path.
+Rows cover the run plus 1 s of settling; `layer` and `deposit` come from the job's layers and print windows (use `--depositing` for deposition only).
+The table columns hold the table's rest position. The Record box is shown for Quick path and Servo run.
+
+### Servo run: mocap latency and layer hop
+
+The Servo run controls have two extra settings (both saved in the run's `run.json`):
+
+- **Mocap latency (ms)**: delay of the simulated mocap, applied live to `mocap_sim` (`ros2 param set /mocap_sim latency`) and again at Engage. 0 = ideal.
+- **Hop between layers**: off by default. When off, a layer change whose next start is within 3 cm (horizontal) goes straight up with no lift, as in the quick path. When on, the tool lifts, travels and lowers. Applied at Engage (`ros2 param set /servo layer_hop`; also `layer_direct_dist`, default 0.03 m).
+
+### Speeds
+
+Set the defaults in **Setup, 3. Speeds** (saved in `gui/settings.json`): print speed (`contract` = the contract's median), travel speed between paths, tool speed limit, joint speed limit and servo gain. The Run tab starts from them and can change them for one run: print speed for the quick path and the servo run, and travel speed, tool and joint limits and gain in the Servo run box. **Reset speeds to Setup** restores the defaults. Changing a setup value overwrites the Run tab values.
+
+Engage loads the values into `/servo` with one `ros2 param load` call (`path_speed`, `travel_speed`, `vmax`, `joint_vmax`, `gain`, `layer_hop`). Print and travel speed are used when the path is built, so they take effect at the next Engage. The tool limit, joint limit and gain are read every tick and are applied live a moment after you edit them. The speeds are saved in `run.json`. Keep the tool speed limit above the print speed plus the table speed, or the arm falls behind.
+
+### Printed section in the 3D view
+
+During a run (quick path, servo run or MoveIt) the part of the path the tool has passed is drawn over the path as a thick bright line, with a red ball at the tool's position on it. It follows the same rule as the spheres (tip within the tip tolerance of a deposit point, only while the tool is depositing) and is cleared with the spheres. Untick **Show the printed section in the 3D view** in the Run tab to turn it off. The overlay is drawn in the part's rest place, so on a sliding table it does not move with the table.
+
+### Jog program
+
+In the Servo run box, **Jog program** moves the sliding table to a set jog when the print reaches a layer. Type `layer:mm` pairs, for example `3:10, 6:0, 10:-10`: from layer 3 the table is at +10 mm, from layer 6 at 0, from layer 10 at -10 mm. Layers are the contract's layer numbers (the `layer` column of the servo log); before the first listed layer the table stays where it is. The servo publishes the layer on `/servo/layer`, and the GUI ramps the table to each new jog at the speed of the `mm/s (ramp)` box next to the table controls (20 mm/s by default), so the move is not a step. It only acts while the servo is in RUN, restarts from the first entry at each Engage, and a manual jog or Centre cancels a ramp in progress. The text is saved in `run.json`.
+
+Each entry can say how fast the table gets there: `3:10@5` moves at 5 mm/s (`@5mm/s` also works) and `3:10@2s` takes 2 s, whatever the distance (the speed is distance / time from where the table is when the move starts). Without `@` the table uses the `mm/s (ramp)` box. Example: `3:10@2s, 6:0@5, 10:-10`.
+
+**Presets from the paper.** The drop-down under the program text fills it for the layers selected in the Job section: *50 mm step at mid-height (1.8 s)* gives e.g. `6:50@1.8s` for 10 layers, and *+100 mm then -200 mm at 7.5 mm/s* gives `1:100@7.5, 3:-100@7.5` (the paper does not say where the motion turns around; it is put at the third layer, edit it as needed). The step is 28 mm/s on average, the paper's 40 mm/s is its peak.

@@ -21,7 +21,8 @@ def test_roundtrip(tmp_path):
     st.set_q({st.profile["joint_names"][0]: 0.3})
     st.set_placement(x=0.02, y=-0.01, yaw_deg=15.0, z=0.003)
     st.bench.table_length = 0.6
-    d = setupfile.snapshot(st, 3.0, 6.0)
+    d = setupfile.snapshot(st, 3.0, 6.0, 2.5)
+    assert d["slicer"]["point_spacing_mm"] == 2.5
     path = setupfile.save(str(tmp_path / "s.yaml"), d)
     st2 = AppState()
     warns = setupfile.apply_robot_and_table(st2, setupfile.load(path), lambda n: True)

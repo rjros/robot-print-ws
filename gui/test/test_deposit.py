@@ -207,3 +207,26 @@ def test_placement_ride_or_stay():
     assert np.allclose(det, [0.26, 0.10, 0.05]) and np.allclose(mark, tip) and np.allclose(sh, 0)      # world position, never shifted
     det, mark, sh = deposit.placement(tip, None, False)                                                # fixed table: both modes agree
     assert np.allclose(det, tip) and np.allclose(mark, tip) and np.allclose(sh, 0)
+
+
+def test_printed_section_grows_and_resets():
+    tr = deposit.DepositTracker(C, T, first_layer=0, n_layers=1, spacing=0.004)
+    idx = np.where((C.layer == C.layers()[0]) & C.deposit)[0]
+    world = (T[:3, :3] @ C.position[idx].T).T + T[:3, 3]
+    assert tr.printed_lines() is None
+    half = len(world) // 2
+    for p in world[:half]:
+        tr.update(p)
+    pts, cells = tr.printed_lines()
+    assert tr.done[:half - 3].all() and not tr.done[half + 5:len(world) - 5].any()                          # the first half (the closed loop's last points sit by the start)
+    assert tr.head is not None and np.linalg.norm(tr.P[tr.head] - world[half - 1]) < 1e-9
+    seen = tr.changed
+    tr.update(world[half - 1])                                                                              # same place again: nothing new
+    assert tr.changed == seen
+    for p in world[half:]:
+        tr.update(p)
+    assert tr.done.all()
+    tr.update(world[0] + [0, 0, 0.05], active=False)                                                        # travelling: no change
+    assert tr.done.all()
+    tr.reset()
+    assert not tr.done.any() and tr.printed_lines() is None and tr.head is None

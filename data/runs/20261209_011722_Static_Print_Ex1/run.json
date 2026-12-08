@@ -1,0 +1,37 @@
+{
+  "feedforward": true,
+  "slide": "length",
+  "sphere_mode": "stay",
+  "path_mode": true,
+  "layers": [
+    0,
+    10
+  ],
+  "standoff_mm": 37.0,
+  "mocap_latency_ms": 5.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 40.0,
+    "travel_mm_s": 40.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "started": "2026-12-09 01:15:26",
+  "name": "Static Print Ex1",
+  "reason": "path finished",
+  "rows": 11063,
+  "plot_error": null,
+  "rms_mm": 0.814,
+  "max_mm": 5.077,
+  "rms_xyz_mm": [
+    0.59,
+    0.424,
+    0.368
+  ],
+  "max_abs_xyz_mm": [
+    2.425,
+    1.693,
+    4.564
+  ]
+}

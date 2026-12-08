@@ -18,6 +18,10 @@ class DepositTracker:
         T = np.asarray(T_world_part, float)
         self.P = (T[:3, :3] @ c.position[m].T).T + T[:3, 3]
         self.layer = c.layer[m]
+        self.path = c.path[m]
+        self.done = np.zeros(int(m.sum()), bool)   # deposit points the tip has passed (the printed section)
+        self.head = None                           # index of the deposit point nearest the tip at the last hit
+        self.changed = 0                           # grows whenever `done` changes (cheap redraw test)
         self.layers = layers[first_layer:first_layer + n_layers] if n_layers else layers[first_layer:]
         self.spacing, self.tol, self.near = spacing, tol, near
         self.last = None
@@ -27,6 +31,9 @@ class DepositTracker:
 
     def reset(self):
         self.last, self.n, self.errors, self.closest = None, 0, [], None
+        self.done[:] = False
+        self.head = None
+        self.changed += 1
 
     def update(self, tip, active=True):
         """New tip position (world, m). Returns (position, layer) when a sphere should be dropped, else None.
@@ -46,11 +53,32 @@ class DepositTracker:
             self.last = None
             return None
         self.errors.append(float(d[i]))
+        new = (d <= max(self.spacing, 0.006)) & ~self.done
+        new[i] = True
+        if new[~self.done].any():
+            self.done |= new
+            self.changed += 1
+        self.head = i
         if self.last is not None and np.linalg.norm(tip - self.last) < self.spacing:
             return None
         self.last = tip.copy()
         self.n += 1
         return tip.copy(), int(self.layer[i])
+
+    def printed_lines(self):
+        """(points, lines) of the printed section as one polyline per run of consecutive done points on one path; None when nothing is
+        printed yet. `lines` is the flat VTK cell array (n, i0, i1, ...)."""
+        idx = np.where(self.done)[0]
+        if len(idx) < 2:
+            return None
+        breaks = np.where((np.diff(idx) != 1) | (self.path[idx[1:]] != self.path[idx[:-1]]) | (self.layer[idx[1:]] != self.layer[idx[:-1]]))[0] + 1
+        cells = []
+        for run in np.split(np.arange(len(idx)), breaks):
+            if len(run) >= 2:
+                cells.append(np.r_[len(run), run])
+        if not cells:
+            return None
+        return self.P[idx], np.concatenate(cells)
 
     def colour(self, layer):
         n = max(1, len(self.layers) - 1)

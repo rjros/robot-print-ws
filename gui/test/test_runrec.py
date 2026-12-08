@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 
 from print_gui import runrec
 
@@ -42,3 +43,16 @@ def test_nothing_to_save(tmp_path):
     r.begin()
     assert r.finish(str(tmp_path / "runs")) is None          # no new rows
     assert runrec.count_rows(str(tmp_path / "missing.csv")) == 0
+
+
+def test_plot_failure_is_reported_not_silent(tmp_path, monkeypatch):
+    src = str(tmp_path / "s.csv"); _write(src, 3)
+    r = runrec.RunRecorder(src)
+    r.begin(); _write(src, 5, start=3)
+    monkeypatch.setattr(runrec.paths, "WORKSPACE", str(tmp_path / "nowhere"))      # no scripts/plot_servo_run.py here
+    monkeypatch.delitem(sys.modules, "plot_servo_run", raising=False)
+    monkeypatch.setattr(sys, "path", [p for p in sys.path if os.path.basename(p.rstrip("/")) != "scripts"])   # another test adds scripts/ to the path
+    folder = r.finish(str(tmp_path / "runs"), "x")
+    info = json.load(open(os.path.join(folder, "run.json")))
+    assert info["plot_error"] and "plot_servo_run" in info["plot_error"] and r.last_plot_error
+    assert os.path.exists(os.path.join(folder, "servo_log.csv"))                  # the data is saved anyway

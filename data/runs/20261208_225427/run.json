@@ -1,0 +1,28 @@
+{
+  "feedforward": true,
+  "slide": "width",
+  "sphere_mode": "ride",
+  "path_mode": true,
+  "layers": [
+    0,
+    1
+  ],
+  "standoff_mm": 30.0,
+  "name": "",
+  "reason": "path finished",
+  "rows": 1469,
+  "started": "2026-12-08 22:54:08",
+  "plot_error": null,
+  "rms_mm": 1.268,
+  "max_mm": 6.47,
+  "rms_xyz_mm": [
+    0.584,
+    1.012,
+    0.493
+  ],
+  "max_abs_xyz_mm": [
+    3.567,
+    6.445,
+    3.657
+  ]
+}

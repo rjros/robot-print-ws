@@ -20,7 +20,7 @@ from geometry_msgs.msg import PoseStamped, Vector3Stamped
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import JointState
-from std_msgs.msg import String
+from std_msgs.msg import Bool, Int32, String
 from std_srvs.srv import SetBool
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
@@ -52,8 +52,11 @@ class Servo(Node):
         P("bench_file", "")                                    # bench.yaml (part placement on the table); "" = the packaged one
         P("first_layer", 0)
         P("layer_count", 1)                                    # 0 = all the rest
+        P("path_speed", 0.0)                                   # m/s while depositing; 0 = the contract's median speed
         P("travel_speed", 0.03)                                # m/s between paths
         P("lift", 0.01)                                        # m, travel clearance above the part
+        P("layer_hop", False)                                  # lift between layers too; off = go straight up to the next layer when it is right above
+        P("layer_direct_dist", 0.03)                           # m, horizontal distance below which a layer change is direct
         P("gate", 0.01)                                        # m, progress pauses above this tracking error
         P("path_feedforward", True)                            # add the path's own velocity
         P("send_velocities", False)                           # the arm's trajectory controller rejects a nonzero final velocity
@@ -91,6 +94,8 @@ class Servo(Node):
         self.pub_err = self.create_publisher(Vector3Stamped, "/servo/error", 10)
         self.pub_des = self.create_publisher(PoseStamped, "/servo/desired", 10)
         self.pub_state = self.create_publisher(String, "/servo/state", 10)
+        self.pub_layer = self.create_publisher(Int32, "/servo/layer", 10)     # contract layer of the current path point (-1 without a path)
+        self.pub_dep = self.create_publisher(Bool, "/servo/deposit", 10)      # True while the path point is a deposit point (RUN only)
         self.create_service(SetBool, "/servo/enable", self._on_enable)
         self.create_timer(1.0 / float(g("rate").value), self._tick)
         self.create_timer(5.0, self._report)
@@ -172,7 +177,10 @@ class Servo(Node):
         speeds = [q["speed"] for q in data["points"] if q.get("speed")]
         if speeds:
             p.v_max = float(np.median(speeds))
-        self.tl = sp.build_timeline(data, p, int(g("first_layer")), int(g("layer_count")), float(g("travel_speed")), float(g("lift")))
+        if float(g("path_speed")) > 0:
+            p.v_max = float(g("path_speed"))
+        self.tl = sp.build_timeline(data, p, int(g("first_layer")), int(g("layer_count")), float(g("travel_speed")), float(g("lift")),
+                                layer_hop=bool(g("layer_hop")), direct_dist=float(g("layer_direct_dist")))
         self.get_logger().info("servo: path from %s, layers %d+%d, %d samples, %.0f s, part at table (%.0f, %.0f) mm" % (
             g("contract"), int(g("first_layer")), int(g("layer_count")), len(self.tl["pos"]), self.tl["duration"],
             1e3 * self.T_tp[0, 3], 1e3 * self.T_tp[1, 3]))
@@ -209,6 +217,8 @@ class Servo(Node):
             if g("path_feedforward") and self.state == "RUN":
                 v_path = self.table_R @ (self.T_tp[:3, :3] @ vp)
             layer, dep = int(self.tl["layer"][self.idx]), int(self.tl["deposit"][self.idx])
+        self.pub_dep.publish(Bool(data=bool(dep) and self.state == "RUN"))
+        self.pub_layer.publish(Int32(data=int(layer)))
         p_des = table_p + self.table_R @ p_tab
         p_meas = self.tool[:3, 3]
         err = p_des - p_meas

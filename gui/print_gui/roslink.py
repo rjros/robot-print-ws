@@ -53,7 +53,10 @@ class RosLink:
     def __init__(self, node_name="print_gui"):
         self.node_name = node_name
         self.joints = JointCache()
+        self.on_joints = None             # optional callback(stamp, names, positions) for every /joint_states message (executor thread)
         self.servo_state = ""             # latest /servo/state text (IDLE, APPROACH, RUN 34%, DONE, FAULT ...)
+        self.servo_deposit = None         # latest /servo/deposit (True while the servo path is depositing); None = never received
+        self.servo_layer = None           # latest /servo/layer (contract layer of the servo path point; -1 = none); None = never received
         self.mocap = {}                  # "tool" / "table" -> (xyz, monotonic time of arrival), from /mocap/*
         self.node = None
         self._thread = None
@@ -83,8 +86,7 @@ class RosLink:
                 rclpy.init(args=None, signal_handler_options=SignalHandlerOptions.NO)   # Ctrl+C must not close our context
             self._rclpy = rclpy
             self.node = rclpy.create_node(self.node_name)
-            self.node.create_subscription(JointState, "/joint_states",
-                                          lambda m: self.joints.update(m.name, m.position, m.header.stamp.sec + m.header.stamp.nanosec * 1e-9), qos_profile_sensor_data)
+            self.node.create_subscription(JointState, "/joint_states", self._on_joint_msg, qos_profile_sensor_data)
             try:
                 from geometry_msgs.msg import PoseStamped
                 for key in ("tool", "table"):
@@ -94,6 +96,10 @@ class RosLink:
             try:
                 from std_msgs.msg import String
                 self.node.create_subscription(String, "/servo/state", lambda m: setattr(self, "servo_state", m.data), 10)
+                from std_msgs.msg import Bool
+                self.node.create_subscription(Bool, "/servo/deposit", lambda m: setattr(self, "servo_deposit", bool(m.data)), 10)
+                from std_msgs.msg import Int32
+                self.node.create_subscription(Int32, "/servo/layer", lambda m: setattr(self, "servo_layer", int(m.data)), 10)
             except Exception:  # noqa: BLE001
                 pass
             self._exec = SingleThreadedExecutor()
@@ -105,6 +111,16 @@ class RosLink:
             self.error = "%s: %s" % (type(e).__name__, e)
             self.node = None
             return False
+
+    def _on_joint_msg(self, m):
+        stamp = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+        self.joints.update(m.name, m.position, stamp)
+        cb = self.on_joints
+        if cb is not None:
+            try:
+                cb(stamp, m.name, m.position)
+            except Exception:  # noqa: BLE001
+                pass
 
     def _on_mocap(self, key, m):
         p = m.pose.position

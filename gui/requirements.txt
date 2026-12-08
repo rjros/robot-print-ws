@@ -3,3 +3,4 @@ pyvista
 pyvistaqt
 numpy
 pyyaml
+matplotlib

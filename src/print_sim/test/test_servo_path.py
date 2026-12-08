@@ -33,3 +33,21 @@ def test_at_interpolates():
     assert np.allclose(p, [0.005, 0, 0]) and np.allclose(v, [0.1, 0, 0])
     p, v, i = sp.at(tl, 5.0)
     assert np.allclose(p, [0.02, 0, 0]) and np.allclose(v, 0)
+
+
+def test_layer_hop_option():
+    c = json.load(open(CONTRACT))
+    p = SamplerParams()
+    direct = sp.build_timeline(c, p, first=0, count=2, travel_speed=0.03, lift=0.01)               # default: no hop on a layer change
+    hop = sp.build_timeline(c, p, first=0, count=2, travel_speed=0.03, lift=0.01, layer_hop=True)
+    layer_z = {int(l): float(direct["pos"][(direct["layer"] == l) & direct["deposit"]][:, 2].mean()) for l in np.unique(direct["layer"])}
+    top = max(layer_z.values())
+    free = ~hop["deposit"]
+    assert hop["pos"][free][:, 2].max() > top + 0.008                  # the hop goes a lift above the upper layer
+    mid = ~direct["deposit"] & (direct["layer"] == max(layer_z))
+    mid[: np.argmax(direct["layer"] == max(layer_z))] = False
+    assert direct["pos"][mid][1:, 2].max() < top + 0.001               # a direct layer change never rises above the new layer
+    assert direct["duration"] < hop["duration"]
+    # a layer that does not start right above the last one keeps the hop (forced here with a negative limit)
+    far = sp.build_timeline(c, p, first=0, count=2, travel_speed=0.03, lift=0.01, direct_dist=-1.0)
+    assert abs(far["duration"] - hop["duration"]) < 1e-6

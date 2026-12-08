@@ -6,3 +6,4 @@ pyvistaqt
 pyyaml
 numpy<2
 ruckig
+matplotlib

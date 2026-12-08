@@ -29,7 +29,7 @@ def _abs(path):
     return path if os.path.isabs(path) else os.path.join(paths.WORKSPACE, path)
 
 
-def snapshot(state, layer_h=None, bead_w=None):
+def snapshot(state, layer_h=None, bead_w=None, spacing=None):
     """Plain dict of the current setup."""
     d = {"version": VERSION,
          "robot": None, "joints": {}, "tool": {},
@@ -45,6 +45,8 @@ def snapshot(state, layer_h=None, bead_w=None):
         d["slicer"]["layer_height_mm"] = float(layer_h)
     if bead_w is not None:
         d["slicer"]["bead_width_mm"] = float(bead_w)
+    if spacing is not None:
+        d["slicer"]["point_spacing_mm"] = float(spacing)
     return d
 
 

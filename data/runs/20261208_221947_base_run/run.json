@@ -1,0 +1,17 @@
+{
+  "feedforward": true,
+  "slide": "width",
+  "sphere_mode": "ride",
+  "path_mode": true,
+  "layers": [
+    0,
+    7
+  ],
+  "standoff_mm": 30.0,
+  "name": "base_run",
+  "reason": "path finished",
+  "rows": 5003,
+  "started": "2026-12-08 22:18:53",
+  "rms_mm": null,
+  "max_mm": null
+}

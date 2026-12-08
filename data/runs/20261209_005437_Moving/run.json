@@ -1,0 +1,37 @@
+{
+  "feedforward": true,
+  "slide": "length",
+  "sphere_mode": "stay",
+  "path_mode": true,
+  "layers": [
+    0,
+    10
+  ],
+  "standoff_mm": 37.0,
+  "mocap_latency_ms": 0.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 0.0,
+    "travel_mm_s": 30.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "started": "2026-12-09 00:52:41",
+  "name": "Moving",
+  "reason": "path finished",
+  "rows": 11619,
+  "plot_error": null,
+  "rms_mm": 0.724,
+  "max_mm": 6.544,
+  "rms_xyz_mm": [
+    0.566,
+    0.344,
+    0.292
+  ],
+  "max_abs_xyz_mm": [
+    6.543,
+    1.591,
+    4.306
+  ]
+}

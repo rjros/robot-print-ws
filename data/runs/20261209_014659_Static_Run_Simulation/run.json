@@ -1,0 +1,37 @@
+{
+  "feedforward": true,
+  "slide": "length",
+  "sphere_mode": "stay",
+  "path_mode": true,
+  "layers": [
+    0,
+    10
+  ],
+  "standoff_mm": 37.0,
+  "mocap_latency_ms": 5.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 45.0,
+    "travel_mm_s": 40.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "started": "2026-12-09 01:44:59",
+  "name": "Static_Run_Simulation",
+  "reason": "path finished",
+  "rows": 11415,
+  "plot_error": null,
+  "rms_mm": 0.822,
+  "max_mm": 4.645,
+  "rms_xyz_mm": [
+    0.596,
+    0.434,
+    0.364
+  ],
+  "max_abs_xyz_mm": [
+    3.563,
+    1.631,
+    3.611
+  ]
+}

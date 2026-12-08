@@ -13,7 +13,7 @@ import pyvista as pv
 from pyvistaqt import QtInteractor
 from PySide6 import QtCore, QtGui, QtWidgets
 
-from print_gui import runrec, setupfile, backend, collision, deposit, fullcheck, gzmarkers, homes, jobtraj, paths, primitives, profiles, reach, robotimport, scene, settings, simscene, slidectl
+from print_gui import quicklog, runrec, speeds, setupfile, backend, collision, deposit, fullcheck, gzmarkers, homes, jobtraj, paths, primitives, profiles, reach, robotimport, scene, settings, simscene, slidectl
 from print_gui.roslink import RosLink, ros_available
 from print_gui.viewcube import ViewCube
 from print_gui.simproc import SimProcess, leftovers
@@ -236,6 +236,19 @@ class View3D:
                                   render=False)
         self.plotter.render()
 
+    def show_printed(self, lines, head=None):
+        """The printed section of the path (a thick bright line, drawn over the whole path) and a ball at the tool's position on it.
+        lines = (points, cells) from DepositTracker.printed_lines(); None clears both."""
+        if lines is None:
+            self.plotter.remove_actor("printed", render=False)
+        else:
+            self.plotter.add_mesh(pv.PolyData(lines[0], lines=lines[1]), color="#ffb000", line_width=6, name="printed", render=False)
+        if head is None:
+            self.plotter.remove_actor("print_head", render=False)
+        else:
+            self.plotter.add_mesh(pv.Sphere(radius=0.004, center=tuple(head)), color="#ff3030", name="print_head", render=False)
+        self.plotter.render()
+
     def draw_path(self, rebuild=False):
         st = self.state
         T = st.world_transform()
@@ -389,7 +402,8 @@ class AddArmDialog(QtWidgets.QDialog):
 
 
 class SetupTab(QtWidgets.QWidget):
-    """Arm profile, home pose, work surface."""
+    """Arm profile, home pose, work surface, speeds."""
+    speeds_changed = QtCore.Signal(dict)
 
     def __init__(self, state, view, log):
         super().__init__()
@@ -499,11 +513,39 @@ class SetupTab(QtWidgets.QWidget):
         self.hint.setPlaceholderText("After saving, the launch command for the saved bench appears here.")
         f.addRow(self.hint)
         lay.addWidget(g)
+
+        g = QtWidgets.QGroupBox("3. Speeds (defaults for the runs; the Run tab can change them for one run)")
+        f = QtWidgets.QFormLayout(g)
+        sp0 = speeds.load()
+        self.sp_print = spin(0, 300, sp0["print_mm_s"], 1, " mm/s", 0)
+        self.sp_print.setSpecialValueText("contract")
+        self.sp_print.setToolTip("Speed while depositing. 'contract' = the median speed stored in the contract. Quick path and servo run")
+        self.sp_travel = spin(1, 300, sp0["travel_mm_s"], 5, " mm/s", 0)
+        self.sp_travel.setToolTip("Servo run: speed of the moves between paths (lift, travel, lower)")
+        self.sp_vmax = spin(10, 500, sp0["vmax_mm_s"], 10, " mm/s", 0)
+        self.sp_vmax.setToolTip("Servo run: cap on the commanded tool speed. Keep it above the print speed plus the table speed")
+        self.sp_jvmax = spin(0.1, 3.0, sp0["joint_vmax"], 0.1, " rad/s", 1)
+        self.sp_jvmax.setToolTip("Servo run: cap on every joint")
+        self.sp_gain = spin(0.5, 20, sp0["gain"], 0.5, " 1/s", 1)
+        self.sp_gain.setToolTip("Servo run: proportional gain on the position error (higher = stiffer, less lag, more risk of oscillation)")
+        for label, w in (("Print speed", self.sp_print), ("Travel speed (between paths)", self.sp_travel), ("Tool speed limit", self.sp_vmax),
+                         ("Joint speed limit", self.sp_jvmax), ("Servo gain", self.sp_gain)):
+            f.addRow(label, w)
+            w.valueChanged.connect(self._on_speeds)
+        lay.addWidget(g)
         lay.addStretch(1)
 
         state.subscribe(self.on_state)
         self._fill_arms()
         self._clearance()
+
+    def speed_values(self):
+        return {"print_mm_s": self.sp_print.value(), "travel_mm_s": self.sp_travel.value(), "vmax_mm_s": self.sp_vmax.value(),
+                "joint_vmax": self.sp_jvmax.value(), "gain": self.sp_gain.value()}
+
+    def _on_speeds(self, _v=None):
+        speeds.save(self.speed_values())
+        self.speeds_changed.emit(self.speed_values())
 
     # ---- arm ----
     def _fill_arms(self, select=None):
@@ -757,6 +799,11 @@ class PartTab(QtWidgets.QWidget):
         self.bead_w = spin(1, 50, 6.0, 0.5, " mm", 1)
         f.addRow("Layer height", self.layer_h)
         f.addRow("Bead width", self.bead_w)
+        self.spacing = spin(0, 50, 5.0, 0.5, " mm", 1)
+        self.spacing.setSpecialValueText("off")
+        self.spacing.setToolTip("Largest distance between consecutive points on a path; the slicer adds points to keep to it. "
+                                "Smaller = more points per layer. Press Slice to apply")
+        f.addRow("Point spacing", self.spacing)
         self.b_slice = QtWidgets.QPushButton("Slice")
         self.b_slice.clicked.connect(self._slice)
         f.addRow(self.b_slice)
@@ -868,9 +915,9 @@ class PartTab(QtWidgets.QWidget):
             self.shape.addItem(os.path.basename(p), p)
         self.shape.blockSignals(False)
 
-    def restore(self, stl, contract, layer_h=None, bead_w=None):
+    def restore(self, stl, contract, layer_h=None, bead_w=None, spacing=None):
         """Show a part from a saved setup: select the STL (loads its contract if one exists), then the saved contract."""
-        for w, v in ((self.layer_h, layer_h), (self.bead_w, bead_w)):
+        for w, v in ((self.layer_h, layer_h), (self.bead_w, bead_w), (self.spacing, spacing)):
             if v is not None:
                 w.setValue(v)
         warns = []
@@ -1007,7 +1054,8 @@ class PartTab(QtWidgets.QWidget):
             return
         out = backend.contract_path_for(self.state.stl_path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        cmd = backend.slice_command(self.state.stl_path, out, self.layer_h.value(), self.bead_w.value())
+        cmd = backend.slice_command(self.state.stl_path, out, self.layer_h.value(), self.bead_w.value(),
+                                    spacing_mm=self.spacing.value())
         self.log("slicing: " + " ".join(cmd))
         self.b_slice.setEnabled(False)
         self._proc = QtCore.QProcess(self)
@@ -1758,6 +1806,12 @@ class ChecksTab(QtWidgets.QWidget):
         self.log("saved %s" % opts["bench"])
 
 
+RUN_TYPES = [("quick", "Quick path: open loop on a fixed table, no MoveIt"),
+             ("servo", "Servo run: the arm tracks a sliding table (static case = table held still)"),
+             ("moveit", "MoveIt run: planned and checked motion, fixed table"),
+             ("manual", "Manual: scene, home and connection only")]
+
+
 class RunTab(QtWidgets.QWidget):
     """Start and stop the simulation as a managed process and follow it live (needs the GUI in a ROS shell)."""
 
@@ -1771,6 +1825,22 @@ class RunTab(QtWidgets.QWidget):
         self._tick_n = 0
         lay = QtWidgets.QVBoxLayout(self)
         lay.setContentsMargins(6, 6, 6, 6)
+
+        g = QtWidgets.QGroupBox("Run type (shows only what that run needs)")
+        v = QtWidgets.QVBoxLayout(g)
+        self.run_type = QtWidgets.QComboBox()
+        for key, text in RUN_TYPES:
+            self.run_type.addItem(text, key)
+        i = self.run_type.findData(settings.load().get("run_type", "quick"))
+        self.run_type.setCurrentIndex(max(0, i))
+        v.addWidget(self.run_type)
+        self.type_note = QtWidgets.QLabel("")
+        self.type_note.setWordWrap(True)
+        v.addWidget(self.type_note)
+        lay.addWidget(g)
+        self._scene_kind = None
+        self.qlog = None
+        self._axis_idx = max(1, int(settings.load().get("scene_slide", 1)))
 
         g = QtWidgets.QGroupBox("Simulation (Gazebo)")
         v = QtWidgets.QVBoxLayout(g)
@@ -1808,8 +1878,10 @@ class RunTab(QtWidgets.QWidget):
         v.addWidget(self.table_on)
         self.slide_on = QtWidgets.QComboBox()
         self.slide_on.addItems(["table fixed", "table slides along its width", "table slides along its length"])
-        v.addWidget(QtWidgets.QLabel("Sliding table (mocap test; starts /mocap/tool and /mocap/table, see the README):"))
+        self.slide_lbl = QtWidgets.QLabel("Sliding table (starts /mocap/tool, /mocap/table and the table slide):")
+        v.addWidget(self.slide_lbl)
         v.addWidget(self.slide_on)
+        self.slide_on.currentIndexChanged.connect(self._axis_changed)
         self._build_slide_box(v)
         self.contacts_on = QtWidgets.QCheckBox("debug: report arm-table contacts (gz topic -e -t /table/contacts)")
         v.addWidget(self.contacts_on)
@@ -1828,12 +1900,14 @@ class RunTab(QtWidgets.QWidget):
         lay.addWidget(g)
 
         g = QtWidgets.QGroupBox("Print in Gazebo")
+        self.print_group = g
         v = QtWidgets.QVBoxLayout(g)
         n = QtWidgets.QLabel("Run with MoveIt plans the contract (Part tab, with its placement and the table of the scene) with "
                              "plan_node against the move_group that the scene launch started, and executes it on the Gazebo arm. "
                              "Where the tip deposits, a sphere appears in Gazebo (visual only). Needs the simulation up (Write scene "
                              "and use it, Start simulation), the arm at home, and the arm with the gripper (tool point link_tcp).")
         n.setWordWrap(True)
+        self.moveit_note = n
         v.addWidget(n)
         f = QtWidgets.QFormLayout()
         self.j_first = QtWidgets.QSpinBox()
@@ -1842,8 +1916,10 @@ class RunTab(QtWidgets.QWidget):
         self.j_count.setRange(0, 9999)
         self.j_count.setSpecialValueText("all")
         self.j_count.setValue(1)
-        self.j_speed = spin(0, 200, 0, 1, " mm/s", 0)
-        self.j_speed.setToolTip("Quick path only. 0 = the contract's median speed")
+        self.j_speed = spin(0, 300, speeds.load()["print_mm_s"], 1, " mm/s", 0)
+        self.j_speed.setSpecialValueText("contract")
+        self.j_speed.setToolTip("Quick path and servo run (servo: applied at Engage). 'contract' = the contract's median speed. "
+                                "Starts from the Setup tab value; changing it here is for this session only")
         self.j_dia = spin(1, 20, 4, 0.5, " mm", 1)
         self.j_space = spin(1, 50, 4, 0.5, " mm", 1)
         f.addRow("First layer", self.j_first)
@@ -1854,7 +1930,8 @@ class RunTab(QtWidgets.QWidget):
         self.j_tol.setToolTip("A sphere is dropped when the measured tip is within this distance of a planned deposit point. "
                               "The Gazebo joints lag 0.01-0.02 rad, which is 5-15 mm at the tip")
         f.addRow("Tip tolerance", self.j_tol)
-        f.addRow("Quick path speed", self.j_speed)
+        f.addRow("Print speed", self.j_speed)
+        self.j_speed_lbl = f.labelForField(self.j_speed)
         v.addLayout(f)
         r = QtWidgets.QHBoxLayout()
         self.b_mrun = QtWidgets.QPushButton("Run with MoveIt")
@@ -1873,8 +1950,14 @@ class RunTab(QtWidgets.QWidget):
         self.spheres = QtWidgets.QCheckBox("Drop spheres where the tip deposits (needs the ROS connection)")
         self.spheres.setChecked(True)
         v.addWidget(self.spheres)
+        self.show_progress = QtWidgets.QCheckBox("Show the printed section in the 3D view (bright line and a ball at the tool)")
+        self.show_progress.setChecked(bool(settings.load().get("show_progress", True)))
+        self.show_progress.toggled.connect(lambda b: (settings.save({"show_progress": bool(b)}), self._draw_progress(force=True)))
+        v.addWidget(self.show_progress)
+        self._prog_seen, self._prog_t = -1, 0.0
         r_sph = QtWidgets.QHBoxLayout()
-        r_sph.addWidget(QtWidgets.QLabel("Spheres on a sliding table:"))
+        self.sph_lbl = QtWidgets.QLabel("Spheres on a sliding table:")
+        r_sph.addWidget(self.sph_lbl)
         self.sphere_mode = QtWidgets.QComboBox()
         self.sphere_mode.addItem("ride on the table (kept in the table frame, as in the paper)", "ride")
         self.sphere_mode.addItem("stay where they were dropped (world frame)", "stay")
@@ -1889,13 +1972,15 @@ class RunTab(QtWidgets.QWidget):
         self.plan_status.setWordWrap(True)
         v.addWidget(self.plan_status)
         r = QtWidgets.QHBoxLayout()
-        r.addWidget(QtWidgets.QLabel("Quick path (no MoveIt, no collision check):"))
+        self.quick_lbl = QtWidgets.QLabel("Quick path (no MoveIt, no collision check):")
+        r.addWidget(self.quick_lbl)
         self.b_jcompute = QtWidgets.QPushButton("Compute")
         self.b_jcompute.clicked.connect(self._job_compute)
         self.b_jrun = QtWidgets.QPushButton("Run")
         self.b_jrun.setEnabled(False)
         self.b_jrun.clicked.connect(self._job_run)
         b_jstop = QtWidgets.QPushButton("Stop")
+        self.b_jstop = b_jstop
         b_jstop.clicked.connect(lambda: self.link.cancel_path())
         for b in (self.b_jcompute, self.b_jrun, b_jstop):
             r.addWidget(b)
@@ -1911,6 +1996,17 @@ class RunTab(QtWidgets.QWidget):
         self._job_running, self.tracker = False, None
         self.plan = SimProcess()
         self.markers = gzmarkers.GzMarkers()
+
+        g = QtWidgets.QGroupBox("Record the run")
+        self.rec_box = g
+        v = QtWidgets.QVBoxLayout(g)
+        v.addWidget(self.rec_on)
+        rr = QtWidgets.QHBoxLayout()
+        rr.addWidget(self.rec_name, 1)
+        rr.addWidget(self.rec_save)
+        v.addLayout(rr)
+        v.addWidget(self.rec_label)
+        lay.addWidget(g)
 
         g = QtWidgets.QGroupBox("Connection to ROS")
         v = QtWidgets.QVBoxLayout(g)
@@ -1938,10 +2034,59 @@ class RunTab(QtWidgets.QWidget):
         self.timer = QtCore.QTimer(self)
         self.timer.timeout.connect(self._poll)
         self.timer.start(100)
+        self.run_type.currentIndexChanged.connect(self._type_changed)
+        self._apply_run_type()
+
+    # ---- run type ----
+    def _type_changed(self, _i=None):
+        settings.save({"run_type": self.run_type.currentData()})
+        self._apply_run_type()
+
+    def _axis_changed(self, i):
+        if self.run_type.currentData() == "servo" and i > 0:
+            self._axis_idx = int(i)
+            settings.save({"scene_slide": int(i)})
+
+    def _apply_run_type(self):
+        """Show only what the chosen run type needs, and set the scene options (table, servo) from it. The widgets stay as the state."""
+        rt = self.run_type.currentData()
+        for w in (self.slide_lbl, self.slide_on, self.slide_box, self.servo_box, self.sph_lbl, self.sphere_mode):
+            w.setVisible(rt == "servo")
+        for w in (self.quick_lbl, self.b_jcompute, self.b_jrun, self.b_jstop, self.job_bar, self.job_label):
+            w.setVisible(rt == "quick")
+        for w in (self.j_speed, self.j_speed_lbl):
+            w.setVisible(rt in ("quick", "servo"))
+        for w in (self.b_mrun, self.b_mstop, self.moveit_note):
+            w.setVisible(rt == "moveit")
+        self.print_group.setVisible(rt != "manual")
+        self.rec_box.setVisible(rt in ("quick", "servo"))
+        self.slide_on.blockSignals(True)
+        self.slide_on.setCurrentIndex(self._axis_idx if rt == "servo" else 0)
+        self.slide_on.blockSignals(False)
+        self.servo_on.setChecked(rt == "servo")
+        self._update_type_note()
+
+    def _scene_kind_now(self):
+        return "sliding table + servo" if self.run_type.currentData() == "servo" else "fixed table"
+
+    def _update_type_note(self):
+        rt = self.run_type.currentData()
+        melfa = self.state.profile is not None and fullcheck._is_melfa_rv4frl(self.state.profile)
+        text = {"quick": "Quick path: fixed table, the arm follows the computed job open loop (no collision check). Compute, then Run.",
+                "servo": "Servo run: write the scene (sliding table + servo), start the simulation, Start the table (or leave it still for the "
+                         "static case), then Engage. Spheres, layers and Record work as below.",
+                "moveit": "MoveIt run: plans the contract with plan_node and executes it. Fixed table." +
+                          ("  Not available for the MELFA yet (its MoveIt files are not ported to Jazzy): use Quick path or Servo run." if melfa else ""),
+                "manual": "Manual: scene, simulation, Move to home and the ROS connection only."}[rt]
+        running = self.b_stop.isEnabled()
+        if running and self._scene_kind is not None and self._scene_kind != self._scene_kind_now():
+            text += "  The running simulation was written for a %s: write the scene again and restart it for this run type." % self._scene_kind
+        self.type_note.setText(text)
 
     # ---- scene and home pose ----
     def _write_scene(self):
         st = self.state
+        self._apply_run_type()
         if st.profile is None:
             self.scene_label.setText("choose an arm in Setup first")
             return
@@ -1954,18 +2099,27 @@ class RunTab(QtWidgets.QWidget):
                                                        servo_z=self.servo_z.value() / 1000.0,
                                                        servo_path=(st.contract_path, self.j_first.value(), self.j_count.value())
                                                        if self.servo_follow.isChecked() and st.contract_path else None))
+        warn = ""
+        if self.servo_on.isChecked() and self.slide_on.currentIndex() == 0:
+            warn = ("  WARNING: the servo is ticked but the table is fixed, so the servo, mocap and table nodes will NOT start. Choose "
+                    "'table slides ...' above and press this button again.")
+        self.log("scene: table %s, servo %s%s" % (("fixed", "slides along its width", "slides along its length")[self.slide_on.currentIndex()],
+                                                   "on" if self.servo_on.isChecked() else "off", warn))
         b = st.bench
         self.scene_label.setText("written to %s: table %.0f x %.0f x %.0f mm at x %.0f y %.0f mm, yaw %.0f deg; arm at the "
                                  "origin; the arm moves to the SAVED home (%s deg) once its controller is up. Needs print_sim built (colcon) and the "
                                  "xArm arm profile." % (
                                      d, b.table_length * 1000, b.table_width * 1000, b.table_height * 1000,
                                      b.table_x * 1000, b.table_y * 1000, b.table_yaw_deg,
-                                     ", ".join("%.0f" % np.degrees(v) for v in home.values())))
+                                     ", ".join("%.0f" % np.degrees(v) for v in home.values())) + warn)
         self.log("sim scene written to %s" % d)
+        self._scene_kind = self._scene_kind_now()
+        self._update_type_note()
 
     # ---- sliding table controls ----
     def _build_slide_box(self, v):
         g = QtWidgets.QGroupBox("Slide the table (needs the simulation running with a sliding table)")
+        self.slide_box = g
         f = QtWidgets.QGridLayout(g)
         self.sl_kind = QtWidgets.QComboBox()
         self.sl_kind.addItems(["sine", "ramp"])
@@ -1985,19 +2139,27 @@ class RunTab(QtWidgets.QWidget):
         self.sl_go.setCheckable(True)
         self.sl_go.toggled.connect(self._slide_toggle)
         self.sl_jog = QtWidgets.QSlider(QtCore.Qt.Horizontal)
-        self.sl_jog.setRange(-200, 200)
-        self.sl_jog.valueChanged.connect(self._slide_jog)
+        self.sl_jog.setRange(-2000, 2000)                      # 0.1 mm steps
+        self.sl_jog_mm = QtWidgets.QDoubleSpinBox()            # the same value, typed
+        self.sl_jog_mm.setRange(-200, 200)
+        self.sl_jog_mm.setDecimals(1)
+        self.sl_jog_mm.setSingleStep(1)
+        self.sl_jog_mm.setSuffix(" mm")
+        self.sl_jog.valueChanged.connect(lambda v: self._jog_changed(v / 10.0, from_slider=True))
+        self.sl_jog_mm.valueChanged.connect(lambda mm: self._jog_changed(mm, from_slider=False))
         self.sl_zero = QtWidgets.QPushButton("Centre")
-        self.sl_zero.clicked.connect(lambda: self.sl_jog.setValue(0))
+        self.sl_zero.clicked.connect(lambda: self.sl_jog_mm.setValue(0))
         self.sl_label = QtWidgets.QLabel("")
         for i, w in enumerate((self.sl_kind, self.sl_amp, self.sl_period, self.sl_speed, self.sl_go)):
             f.addWidget(w, 0, i)
-        f.addWidget(QtWidgets.QLabel("Jog (mm):"), 1, 0)
-        f.addWidget(self.sl_jog, 1, 1, 1, 3)
+        f.addWidget(QtWidgets.QLabel("Jog:"), 1, 0)
+        f.addWidget(self.sl_jog, 1, 1, 1, 2)
+        f.addWidget(self.sl_jog_mm, 1, 3)
         f.addWidget(self.sl_zero, 1, 4)
         f.addWidget(self.sl_label, 2, 0, 1, 5)
         v.addWidget(g)
-        h = QtWidgets.QGroupBox("Servo: hold the tool over a point of the sliding table (stage 2a)")
+        h = QtWidgets.QGroupBox("Servo run: the arm tracks the sliding table")
+        self.servo_box = h
         hf = QtWidgets.QGridLayout(h)
         self.servo_on = QtWidgets.QCheckBox("start the servo node with the simulation (idle until Engage)")
         self.servo_follow = QtWidgets.QCheckBox("follow the print path of the loaded contract (layers from the Job section) instead of one point")
@@ -2007,16 +2169,83 @@ class RunTab(QtWidgets.QWidget):
         self.servo_z.setRange(0, 300)
         self.servo_z.setValue(30)
         self.servo_z.setSuffix(" mm above the table")
+        _cfg = settings.load()
+        self.servo_follow.setChecked(bool(_cfg.get("servo_follow", False)))
+        self.servo_ff.setChecked(bool(_cfg.get("servo_ff", True)))
+        self.servo_z.setValue(float(_cfg.get("servo_z", 30)))
+        self.servo_follow.toggled.connect(lambda b: settings.save({"servo_follow": bool(b)}))
+        self.servo_ff.toggled.connect(lambda b: settings.save({"servo_ff": bool(b)}))
+        self.servo_z.valueChanged.connect(lambda x: settings.save({"servo_z": float(x)}))
+        self.servo_lat = QtWidgets.QDoubleSpinBox()
+        self.servo_lat.setRange(0, 500)
+        self.servo_lat.setDecimals(0)
+        self.servo_lat.setSuffix(" ms")
+        self.servo_lat.setValue(float(_cfg.get("servo_lat_ms", 0)))
+        self.servo_lat.setToolTip("Delay of the simulated mocap (/mocap/tool and /mocap/table), applied live to mocap_sim and again at Engage. "
+                                  "0 = ideal. Match your real system's latency.")
+        self.servo_hop = QtWidgets.QCheckBox("hop between layers (lift when the next layer starts right above; off = straight up)")
+        self.servo_hop.setChecked(bool(_cfg.get("servo_hop", False)))
+        self.servo_hop.setToolTip("Applied at Engage (the path is built then). Paths within a layer keep their lift either way.")
+        self.servo_hop.toggled.connect(lambda b: settings.save({"servo_hop": bool(b)}))
+        self._lat_timer = QtCore.QTimer(self)
+        self._lat_timer.setSingleShot(True)
+        self._lat_timer.timeout.connect(self._apply_latency)
+        self.servo_lat.valueChanged.connect(lambda x: (settings.save({"servo_lat_ms": float(x)}), self._lat_timer.start(700)))
+        _sp = speeds.load()
+        self.sv_travel = spin(1, 300, _sp["travel_mm_s"], 5, " mm/s", 0)
+        self.sv_travel.setToolTip("Moves between paths. Applied at Engage")
+        self.sv_vmax = spin(10, 500, _sp["vmax_mm_s"], 10, " mm/s", 0)
+        self.sv_vmax.setToolTip("Cap on the commanded tool speed; applied live")
+        self.sv_jvmax = spin(0.1, 3.0, _sp["joint_vmax"], 0.1, " rad/s", 1)
+        self.sv_jvmax.setToolTip("Cap on every joint; applied live")
+        self.sv_gain = spin(0.5, 20, _sp["gain"], 0.5, " 1/s", 1)
+        self.sv_gain.setToolTip("Gain on the position error; applied live")
+        self.jp_on = QtWidgets.QCheckBox("Jog program: table position by layer (layer:mm, from that layer on)")
+        self.jp_on.setChecked(bool(_cfg.get("jp_on", False)))
+        self.jp_text = QtWidgets.QLineEdit(str(_cfg.get("jp_text", "3:10, 6:0, 10:-10")))
+        self.jp_text.setToolTip("Contract layer numbers (the layer column of the servo log), each with the table jog in mm from that layer on, "
+                                "e.g. 3:10, 6:0, 10:-10. Add @ for how fast: 3:10@5 (5 mm/s) or 3:10@2s (in 2 s); without it the table moves at the speed of the "
+                                "'mm/s (ramp)' box above. It moves while the servo runs. "
+                                "Before the first listed layer the table stays where it is. The table must be sliding (Servo run).")
+        self.jp_preset = QtWidgets.QComboBox()
+        self.jp_preset.addItem("Preset from the paper...", None)
+        for key, label in slidectl.PRESETS:
+            self.jp_preset.addItem(label, key)
+        self.jp_preset.setToolTip("Fills the program for the layers selected in the Job section (First layer, Number of layers). "
+                                  "The paper does not say where the continuous motion turns around; it is put at the third layer.")
+        self.jp_preset.activated.connect(self._jp_use_preset)
+        self.jp_label = QtWidgets.QLabel("")
+        self.jp_label.setWordWrap(True)
+        self._jp_last = None
+        self.jp_on.toggled.connect(lambda b: (settings.save({"jp_on": bool(b)}), self._jp_check()))
+        self.jp_text.textChanged.connect(lambda t: (settings.save({"jp_text": t}), self._jp_check()))
+        self.sv_reset = QtWidgets.QPushButton("Reset speeds to Setup")
+        self.sv_reset.clicked.connect(lambda: self.set_speed_defaults(speeds.load()))
+        for w in (self.sv_vmax, self.sv_jvmax, self.sv_gain):
+            w.valueChanged.connect(lambda _x: self._lat_timer.start(700))
         self.servo_engage = QtWidgets.QPushButton("Engage")
         self.servo_release = QtWidgets.QPushButton("Release")
         self.servo_engage.clicked.connect(lambda: self._servo_call(True))
         self.servo_release.clicked.connect(lambda: self._servo_call(False))
         self.servo_ff.toggled.connect(self._servo_ff_live)
-        self.servo_label = QtWidgets.QLabel("Write the scene with this ticked, start the simulation, then Engage. Do not use the MoveIt "
-                                            "buttons while it is engaged.")
+        self.servo_label = QtWidgets.QLabel("Write the scene, start the simulation, Start the table (or leave it still for the static case), then Engage."
+                                            "")
         self.servo_label.setWordWrap(True)
-        hf.addWidget(self.servo_on, 0, 0, 1, 3)
+        self.servo_on.setVisible(False)          # derived from the run type (servo run = on)
         hf.addWidget(self.servo_follow, 4, 0, 1, 3)
+        hf.addWidget(QtWidgets.QLabel("Mocap latency"), 5, 0)
+        hf.addWidget(self.servo_lat, 5, 1, 1, 2)
+        hf.addWidget(self.servo_hop, 6, 0, 1, 3)
+        for i, (label, w) in enumerate((("Travel speed", self.sv_travel), ("Tool speed limit", self.sv_vmax),
+                                        ("Joint speed limit", self.sv_jvmax), ("Gain", self.sv_gain))):
+            hf.addWidget(QtWidgets.QLabel(label), 7 + i, 0)
+            hf.addWidget(w, 7 + i, 1, 1, 2)
+        hf.addWidget(self.sv_reset, 11, 0, 1, 3)
+        hf.addWidget(self.jp_on, 12, 0, 1, 3)
+        hf.addWidget(self.jp_text, 13, 0, 1, 3)
+        hf.addWidget(self.jp_preset, 14, 0, 1, 3)
+        hf.addWidget(self.jp_label, 15, 0, 1, 3)
+        self._jp_check()
         hf.addWidget(self.servo_ff, 1, 0)
         hf.addWidget(self.servo_z, 1, 1, 1, 2)
         hf.addWidget(self.servo_engage, 2, 0)
@@ -2025,7 +2254,9 @@ class RunTab(QtWidgets.QWidget):
         self.rec_on = QtWidgets.QCheckBox("Record the run and save the results when it finishes")
         self.rec_on.setChecked(True)
         self.rec_on.setToolTip("Saved to data/runs/<time>_<name>/: servo_log.csv, run.json (settings, RMS and max error) and run.png (the figure). "
-                               "Saves when the path finishes, on Release, or on a fault; in hold-one-point mode use Save now.")
+                               "Servo run: saves when the path finishes, on Release, or on a fault (hold-one-point: Save now). "
+                               "Quick path: saves when the run ends; the error is the commanded joint trajectory against /joint_states, both through "
+                               "forward kinematics to the tool point (open loop, so no tool measurement).")
         self.rec_name = QtWidgets.QLineEdit()
         self.rec_name.setPlaceholderText("run name, e.g. ff_on (optional)")
         self.rec_save = QtWidgets.QPushButton("Save now")
@@ -2036,10 +2267,6 @@ class RunTab(QtWidgets.QWidget):
         self.rec_timer = QtCore.QTimer(self)
         self.rec_timer.timeout.connect(self._rec_poll)
         self.rec_timer.start(500)
-        hf.addWidget(self.rec_on, 5, 0, 1, 3)
-        hf.addWidget(self.rec_name, 6, 0, 1, 2)
-        hf.addWidget(self.rec_save, 6, 2)
-        hf.addWidget(self.rec_label, 7, 0, 1, 3)
         v.addWidget(h)
         self.ros_proc = None
         self.ros_poll = QtCore.QTimer(self)
@@ -2064,7 +2291,7 @@ class RunTab(QtWidgets.QWidget):
         if p is None:
             self.ros_poll.stop()
             return
-        if p.poll() is None and time.monotonic() - self.ros_t0 < 10:
+        if p.poll() is None and time.monotonic() - self.ros_t0 < 25:
             return
         self.ros_poll.stop()
         if p.poll() is None:
@@ -2077,15 +2304,50 @@ class RunTab(QtWidgets.QWidget):
         st = self.state
         return {"feedforward": self.servo_ff.isChecked(), "slide": ("fixed", "width", "length")[self.slide_on.currentIndex()],
                 "sphere_mode": self.sphere_mode.currentData(), "path_mode": bool(self.servo_follow.isChecked() and st.contract_path),
-                "layers": [self.j_first.value(), self.j_count.value()], "standoff_mm": self.servo_z.value()}
+                "layers": [self.j_first.value(), self.j_count.value()], "standoff_mm": self.servo_z.value(),
+                "mocap_latency_ms": self.servo_lat.value(), "layer_hop": self.servo_hop.isChecked(),
+                "speeds": self.speed_values(),
+                "jog_program": self.jp_text.text() if self.jp_on.isChecked() else ""}
+
+    def _quick_stop_log(self):
+        if self.qlog is not None:
+            self.qlog.active = False
+        self.link.on_joints = None
+
+    def _quick_finish(self, reason):
+        ql = self.qlog
+        if ql is None or not ql.active:
+            return
+        self._quick_stop_log()
+        st, job = self.state, self._job
+        t0 = self.link.path_t0
+        if t0 is None or not ql.samples:
+            self.rec_label.setText("no quick path samples were recorded (the controller did not report a start time or /joint_states was silent)")
+            return
+        tip = st.profile["tip_link"]
+        c, _ = st.bench.box_pose_world()
+        table = [float(c[0]), float(c[1]), float(st.bench.top_z)]
+        lines = ql.lines(t0, lambda q: st.robot.fk({**st.q, **q})[tip][:3, 3], table)
+        if len(lines) < 3:
+            self.rec_label.setText("no samples inside the run window: nothing saved")
+            return
+        meta = {"run_type": "quick", "open_loop": True, "slide": "fixed", "layers": [self.j_first.value(), self.j_count.value()],
+                "speed_mm_s": round(job.v_max * 1000, 1), "points": len(job.t), "duration_s": round(job.duration, 1),
+                "error": "FK(commanded joints) - FK(measured joints), tool point; IK residual not included"}
+        folder = runrec.save_run(os.path.join(paths.WORKSPACE, "data", "runs"), lines, self.rec_name.text(), reason, meta)
+        err = runrec.LAST_PLOT_ERROR[0]
+        self.rec_label.setText("Saved (%s): %s%s" % (reason, folder, "" if not err else "  (no figure: %s)" % err))
 
     def _rec_finish(self, reason):
+        if self.qlog is not None and self.qlog.active:
+            self._quick_finish(reason)
+            return
         if not self.recorder.active:
             self.rec_label.setText("nothing is being recorded (engage the servo with recording ticked)")
             return
         out = os.path.join(paths.WORKSPACE, "data", "runs")
         folder = self.recorder.finish(out, self.rec_name.text(), reason)
-        self.rec_label.setText(("Saved (%s): %s" % (reason, folder)) if folder else "no rows were logged, nothing saved (is the servo log being written?)")
+        self.rec_label.setText(("Saved (%s): %s%s" % (reason, folder, "" if not self.recorder.last_plot_error else "  (no figure: %s)" % self.recorder.last_plot_error)) if folder else "no rows were logged, nothing saved (is the servo log being written?)")
 
     def _rec_poll(self):
         if not self.recorder.active:
@@ -2098,8 +2360,90 @@ class RunTab(QtWidgets.QWidget):
         else:
             self.rec_label.setText("Recording... servo state: %s" % (self.link.servo_state or "unknown"))
 
+    def _jp_use_preset(self, _i=None):
+        key = self.jp_preset.currentData()
+        c = self.state.contract
+        if key is None or c is None:
+            if key is not None:
+                self.jp_label.setText("jog program: load a contract first (Part tab), the preset is placed on its layers")
+            return
+        layers = list(c.layers())[self.j_first.value():]
+        if self.j_count.value() > 0:
+            layers = layers[:self.j_count.value()]
+        if not layers:
+            return
+        self.jp_text.setText(slidectl.preset_text(key, layers))
+        self.jp_on.setChecked(True)
+        self.jp_preset.setCurrentIndex(0)
+
+    def _jp_program(self):
+        """The parsed jog program, [] when it is off or empty; raises ValueError for bad text."""
+        return slidectl.parse_program(self.jp_text.text()) if self.jp_on.isChecked() else []
+
+    def _jp_check(self):
+        try:
+            prog = self._jp_program()
+        except ValueError as e:
+            self.jp_label.setText("jog program: %s" % e)
+            self.jp_label.setStyleSheet("color:%s" % AMBER)
+            return None
+        self.jp_label.setStyleSheet("")
+        def how(st):
+            return " in %g s" % st.time if st.time else (" at %g mm/s" % st.speed if st.speed else "")
+        self.jp_label.setText(("jog program: " + "; ".join("layer %d: %+g mm%s" % (st.layer, st.mm, how(st)) for st in prog)) if prog else "")
+        return prog
+
+    def _jog_program_tick(self):
+        """While the servo runs its path, ramp the table to the jog the program asks for the current layer (changes only)."""
+        if self.run_type.currentData() != "servo" or not self.jp_on.isChecked():
+            return
+        if not (self.link.servo_state or "").startswith("RUN") or self.link.servo_layer is None or self.link.servo_layer < 0:
+            return
+        prog = self._jp_check()
+        step = slidectl.program_target(prog, self.link.servo_layer) if prog else None
+        if step is None or step == self._jp_last:
+            return
+        d = self._slide_driver()
+        if d is None:
+            return
+        self._jp_last = step
+        self.sl_go.blockSignals(True)
+        self.sl_go.setChecked(False)
+        self.sl_go.setText("Start")
+        self.sl_go.blockSignals(False)
+        speed = slidectl.step_speed(step, d.jog * 1000.0, self.sl_speed.value())
+        d.goto(step.mm / 1000.0, speed / 1000.0)
+        self.log("jog program: layer %d, table to %+g mm at %.1f mm/s" % (self.link.servo_layer, step.mm, speed))
+
+    def _latency_cmd(self):
+        return "ros2 param set /mocap_sim latency %g" % (self.servo_lat.value() / 1000.0)
+
+    def speed_values(self):
+        return {"print_mm_s": self.j_speed.value(), "travel_mm_s": self.sv_travel.value(), "vmax_mm_s": self.sv_vmax.value(),
+                "joint_vmax": self.sv_jvmax.value(), "gain": self.sv_gain.value()}
+
+    def set_speed_defaults(self, v):
+        """The Setup tab's speeds (or the reset button) become the Run tab's values."""
+        for w, k in ((self.j_speed, "print_mm_s"), (self.sv_travel, "travel_mm_s"), (self.sv_vmax, "vmax_mm_s"),
+                     (self.sv_jvmax, "joint_vmax"), (self.sv_gain, "gain")):
+            w.blockSignals(True)
+            w.setValue(float(v[k]))
+            w.blockSignals(False)
+        self._lat_timer.start(700)
+
+    def _servo_load_cmd(self, live_only=False):
+        params = speeds.servo_params(self.speed_values(), live_only, None if live_only else self.servo_hop.isChecked())
+        return "ros2 param load /servo %s" % speeds.param_file(params)
+
+    def _apply_latency(self):
+        """Latency and the live speed limits, a moment after they were edited (servo run only)."""
+        if self.run_type.currentData() == "servo":
+            self._ros_run("%s && %s" % (self._latency_cmd(), self._servo_load_cmd(live_only=True)))
+
     def _servo_call(self, on):
         st = self.state
+        if on:
+            self._jp_last = None                                      # the program starts again from its first layer
         if on and self.rec_on.isChecked():
             if self.link.started or self.link.start():
                 self.recorder.begin(self._rec_meta())
@@ -2115,7 +2459,8 @@ class RunTab(QtWidgets.QWidget):
                 self._new_tracker()
             else:
                 self.log("no ROS connection for the GUI: no spheres (%s)" % self.link.error)
-        self._ros_run('ros2 service call /servo/enable std_srvs/srv/SetBool "{data: %s}"' % ("true" if on else "false"))
+        call = 'ros2 service call /servo/enable std_srvs/srv/SetBool "{data: %s}"' % ("true" if on else "false")
+        self._ros_run(" && ".join([self._latency_cmd(), self._servo_load_cmd(), call]) if on else call)       # settings first, then engage
 
     def _servo_ff_live(self, on):
         self._ros_run("ros2 param set /servo feedforward %s" % ("true" if on else "false"))
@@ -2144,10 +2489,19 @@ class RunTab(QtWidgets.QWidget):
                     self.sl_speed.value() / 1000.0)
         else:
             d.stop()
-            self.sl_jog.blockSignals(True)
-            self.sl_jog.setValue(int(round(d.jog * 1000)))
-            self.sl_jog.blockSignals(False)
+            self._set_jog_widgets(d.jog * 1000)
         self.sl_go.setText("Stop" if on else "Start")
+
+    def _set_jog_widgets(self, mm):
+        for w, v in ((self.sl_jog, int(round(mm * 10))), (self.sl_jog_mm, round(mm, 1))):
+            w.blockSignals(True)
+            w.setValue(v)
+            w.blockSignals(False)
+
+    def _jog_changed(self, mm, from_slider):
+        """Slider and typed value show the same jog; either one moves the table."""
+        self._set_jog_widgets(mm)
+        self._slide_jog(mm)
 
     def _slide_jog(self, mm):
         d = self._slide_driver()
@@ -2197,6 +2551,7 @@ class RunTab(QtWidgets.QWidget):
             self.log("gz command not found: no spheres will be shown")
         self.tracker = deposit.DepositTracker(st.contract, st.world_transform(), self.j_first.value(), self.j_count.value(),
                                               spacing=self.j_space.value() / 1000.0, tol=self.j_tol.value() / 1000.0)
+        self._draw_progress(force=True)
 
     def _moveit_run(self):
         st = self.state
@@ -2248,6 +2603,7 @@ class RunTab(QtWidgets.QWidget):
             self.markers.clear()
         if self.tracker is not None:
             self.tracker.reset()
+        self._draw_progress(force=True)
         self.plan_status.setText("spheres cleared")
 
     def _table_shift(self):
@@ -2280,11 +2636,31 @@ class RunTab(QtWidgets.QWidget):
         self.markers.shift(d)
         if hit is not None:
             self.markers.add(mark, tr.colour(hit[1]))
+        self._draw_progress()
+
+    def _draw_progress(self, force=False):
+        """Redraw the printed section when it changed (at most 4 times a second). The overlay is in the part's rest place, like the path."""
+        import time
+        view, tr = self.view, self.tracker
+        if view is None or not hasattr(view, "show_printed"):
+            return
+        now = time.monotonic()
+        if not force and (tr is None or tr.changed == self._prog_seen or now - self._prog_t < 0.25):
+            return
+        self._prog_t = now
+        if tr is None or not self.show_progress.isChecked():
+            view.show_printed(None)
+            self._prog_seen = -1
+            return
+        self._prog_seen = tr.changed
+        view.show_printed(tr.printed_lines(), None if tr.head is None else tr.P[tr.head])
 
     def _printing_now(self, margin=0.1):
         """False while a quick-path job is running and its time is outside every printing move (approach, hops, layer changes).
         The margin must stay small: the approach and lift legs are minimum-jerk over ~1 s, so 0.5 s before or after a window the tip is
         still half of the 20 mm lift away, well inside the deposit tolerance (that dropped a sphere above the first and last layer)."""
+        if self.run_type.currentData() == "servo" and self.servo_follow.isChecked() and self.link.servo_deposit is not None:
+            return bool(self.link.servo_deposit) and self.link.servo_state.startswith("RUN")   # the servo's own flag: not while it approaches, lowers or hops
         job = self._job
         if not self._job_running or job is None or getattr(job, "windows", None) is None:
             return True
@@ -2374,6 +2750,12 @@ class RunTab(QtWidgets.QWidget):
                                    "then Compute again")
             return
         self._new_tracker()
+        self._quick_stop_log()
+        if self.rec_on.isChecked() and self.state.robot is not None:
+            self.qlog = quicklog.QuickLogger(job)
+            self.qlog.begin()
+            self.link.on_joints = self.qlog.add
+            self.rec_label.setText("Recording the quick path...")
         if self.link.send_path(action, job.names, job.t, job.q, job.v):
             self._job_running = True
             self.job_label.setStyleSheet("")
@@ -2388,6 +2770,8 @@ class RunTab(QtWidgets.QWidget):
             self.job_label.setText("running: %.0f of %.0f s" % (el, job.duration))
         elif stt in ("done", "cancelled") or stt.startswith("error"):
             self._job_running = False
+            if self.qlog is not None and self.qlog.active:
+                QtCore.QTimer.singleShot(1200, lambda s=stt: self._quick_finish(s))     # keep logging the settling after the last point
             self.job_bar.setValue(100 if stt == "done" else self.job_bar.value())
             self.job_label.setText(stt)
             self.job_label.setStyleSheet("color:%s" % (GREEN if stt == "done" else AMBER))
@@ -2459,6 +2843,7 @@ class RunTab(QtWidgets.QWidget):
             self.b_stop.setEnabled(False)
         if not self.link.started:
             return
+        self._jog_program_tick()
         if getattr(self, "_moving", False):
             ms = self.link.move_status
             self.scene_label.setText("move to home: %s" % ms)
@@ -2515,6 +2900,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.part = PartTab(self.state, self.view, self.log)
         self.checks = ChecksTab(self.state, self.view, self.log)
         self.run_tab = RunTab(self.state, self.view, self.log)
+        self.setup.speeds_changed.connect(self.run_tab.set_speed_defaults)
         for w, name in ((self.setup, "Setup"), (self.part, "Part"), (self.checks, "Checks"), (self.run_tab, "Run")):
             sa = QtWidgets.QScrollArea()
             sa.setWidgetResizable(True)
@@ -2580,7 +2966,7 @@ class MainWindow(QtWidgets.QMainWindow):
             self._write_setup(path)
 
     def _write_setup(self, path):
-        data = setupfile.snapshot(self.state, self.part.layer_h.value(), self.part.bead_w.value())
+        data = setupfile.snapshot(self.state, self.part.layer_h.value(), self.part.bead_w.value(), self.part.spacing.value())
         try:
             setupfile.save(path, data)
         except OSError as e:
@@ -2614,7 +3000,7 @@ class MainWindow(QtWidgets.QMainWindow):
             self.setup.select_arm(self.state.robot_name)
         stl, contract = setupfile.part_paths(data)
         sl = data.get("slicer") or {}
-        warns += self.part.restore(stl, contract, sl.get("layer_height_mm"), sl.get("bead_width_mm"))
+        warns += self.part.restore(stl, contract, sl.get("layer_height_mm"), sl.get("bead_width_mm"), sl.get("point_spacing_mm"))
         self.setup_file = path
         self.setWindowTitle("Print pipeline - %s" % os.path.basename(path))
         settings.save({"last_setup": path})

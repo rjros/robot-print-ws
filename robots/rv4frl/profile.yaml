@@ -20,3 +20,9 @@ home:
 gripper_joint: null
 gripper_closed: 0.0
 base_clearance_m: 0.2
+tool:
+  link_radius: 0.005
+  body_radius: 0.005
+  nozzle_radius: 0.001
+  nozzle_length: 0.005
+  margin: 0.0005

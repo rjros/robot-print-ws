@@ -1,0 +1,29 @@
+{
+  "run_type": "quick",
+  "open_loop": true,
+  "slide": "fixed",
+  "layers": [
+    0,
+    6
+  ],
+  "speed_mm_s": 25.0,
+  "points": 1088,
+  "duration_s": 54.4,
+  "error": "FK(commanded joints) - FK(measured joints), tool point; IK residual not included",
+  "name": "QuickPath",
+  "reason": "done",
+  "rows": 5100,
+  "plot_error": null,
+  "rms_mm": 0.218,
+  "max_mm": 0.403,
+  "rms_xyz_mm": [
+    0.152,
+    0.15,
+    0.044
+  ],
+  "max_abs_xyz_mm": [
+    0.274,
+    0.274,
+    0.403
+  ]
+}
