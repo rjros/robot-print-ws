@@ -54,3 +54,14 @@ def test_gripper_in_scene(tmp_path):
     sc = simscene.scene_dict(Bench(), p, {})
     assert sc["robot"]["gripper"] == {"joint": "drive_joint", "closed": 0.85} and sc["robot"]["add_gripper"] is True
     assert simscene.scene_dict(Bench(), prof(), {})["robot"]["gripper"] is None
+
+
+def test_launch_and_plan_commands_quote_paths_with_spaces():
+    import shlex
+    prof = {"name": "rv4frl", "joint_names": list("abcdef")}
+    cmd = simscene.launch_command("/data/sim/current", prof, slide=True, servo=True, servo_path=("/data/contracts/vase (1)_x1.9.json", 0, 22))
+    assert "servo_contract:='/data/contracts/vase (1)_x1.9.json'" in cmd
+    assert "servo_contract:=/data/contracts/vase (1)_x1.9.json" in shlex.split(cmd)
+    assert "scene:=/data/sim/current " in cmd                      # plain paths stay unquoted
+    plan = simscene.plan_command("/data/sim/my scene", "/data/c/a (1).json")
+    assert "contract:=/data/c/a (1).json" in shlex.split(plan) and "bench:=/data/sim/my scene/bench.yaml" in shlex.split(plan)

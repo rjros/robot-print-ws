@@ -14,14 +14,14 @@ def _color(rgb, a=1.0):
     return "{ r: %.3f g: %.3f b: %.3f a: %.2f }" % (rgb[0], rgb[1], rgb[2], a)
 
 
-def marker_text(spheres, diameter=0.004, ns="print"):
-    """Protobuf text for gz.msgs.Marker_V. spheres: [(id, (x, y, z), (r, g, b))]."""
+def marker_text(spheres, diameter=0.004, ns="print", alpha=1.0):
+    """Protobuf text for gz.msgs.Marker_V. spheres: [(id, (x, y, z), (r, g, b))]. alpha < 1 makes ghost (translucent) spheres."""
     out = []
     for i, p, rgb in spheres:
         out.append('marker { action: ADD_MODIFY ns: "%s" id: %d type: SPHERE '
                    'pose { position { x: %.5f y: %.5f z: %.5f } } scale { x: %.5f y: %.5f z: %.5f } '
                    'material { ambient %s diffuse %s } }' % (ns, i, p[0], p[1], p[2], diameter, diameter, diameter,
-                                                            _color(rgb), _color(rgb)))
+                                                            _color(rgb, alpha), _color(rgb, alpha)))
     return " ".join(out)
 
 
@@ -61,9 +61,10 @@ class NativeTransport:
 
 
 class GzMarkers:
-    def __init__(self, diameter=0.004, ns="print", batch=200, period=0.05, native="auto"):
-        """native: "auto" tries the Python bindings, None forces the `gz` command, or pass a transport object (tests)."""
-        self.diameter, self.ns, self.batch, self.period = diameter, ns, batch, period
+    def __init__(self, diameter=0.004, ns="print", batch=200, period=0.05, native="auto", alpha=1.0):
+        """native: "auto" tries the Python bindings, None forces the `gz` command, or pass a transport object (tests).
+        alpha < 1: translucent spheres (the world-frame ghosts). Use a different `ns` for each instance, since clear() deletes a namespace."""
+        self.diameter, self.ns, self.batch, self.period, self.alpha = diameter, ns, batch, period, alpha
         self.native = NativeTransport.load() if native == "auto" else native
         self.q = queue.Queue()
         self.lock = threading.Lock()
@@ -191,7 +192,7 @@ class GzMarkers:
         self.refreshes += 1
         for k in range(0, len(allit), self.batch):
             chunk = [(i, tuple(a + b for a, b in zip(loc, off)), rgb) for i, (loc, rgb) in allit[k:k + self.batch]]
-            self._call("/marker_array", "gz.msgs.Marker_V", marker_text(chunk, self.diameter, self.ns), "gz.msgs.Boolean")
+            self._call("/marker_array", "gz.msgs.Marker_V", marker_text(chunk, self.diameter, self.ns, self.alpha), "gz.msgs.Boolean")
 
     def _run(self):
         while not self._stop.is_set():
@@ -206,11 +207,11 @@ class GzMarkers:
                 self._refresh()
                 continue
             # /marker_array replies gz.msgs.Boolean (not Empty): a wrong reply type makes Gazebo ignore the call
-            if self._call("/marker_array", "gz.msgs.Marker_V", marker_text(items, self.diameter, self.ns), "gz.msgs.Boolean"):
+            if self._call("/marker_array", "gz.msgs.Marker_V", marker_text(items, self.diameter, self.ns, self.alpha), "gz.msgs.Boolean"):
                 self.sent += len(items)
             else:                                       # fall back to one /marker call per sphere
                 for it in items:
-                    t = marker_text([it], self.diameter, self.ns)[len("marker { "):-2]
+                    t = marker_text([it], self.diameter, self.ns, self.alpha)[len("marker { "):-2]
                     if self._call("/marker", "gz.msgs.Marker", t):
                         self.sent += 1
             self._refresh()

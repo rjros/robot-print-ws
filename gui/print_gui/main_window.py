@@ -13,7 +13,7 @@ import pyvista as pv
 from pyvistaqt import QtInteractor
 from PySide6 import QtCore, QtGui, QtWidgets
 
-from print_gui import quicklog, runrec, speeds, setupfile, backend, collision, deposit, fullcheck, gzmarkers, homes, jobtraj, paths, primitives, profiles, reach, robotimport, scene, settings, simscene, slidectl
+from print_gui import stlscale, quicklog, runrec, speeds, setupfile, backend, collision, deposit, fullcheck, gzmarkers, homes, jobtraj, paths, primitives, profiles, reach, robotimport, scene, settings, simscene, slidectl
 from print_gui.roslink import RosLink, ros_available
 from print_gui.viewcube import ViewCube
 from print_gui.simproc import SimProcess, leftovers
@@ -23,6 +23,9 @@ from print_viz.contract import layer_colour
 
 GREEN, RED, AMBER = "#1e9e3a", "#d02a1e", "#c98a00"
 COLLISION = "#8e44ad"
+GHOST_COLOURS = (("Light grey", (0.85, 0.85, 0.85)), ("White", (1.0, 1.0, 1.0)), ("Dark grey", (0.3, 0.3, 0.3)), ("Black", (0.0, 0.0, 0.0)),
+                 ("Cyan", (0.0, 0.9, 0.9)), ("Magenta", (1.0, 0.0, 1.0)), ("Yellow", (1.0, 0.95, 0.2)), ("Green", (0.2, 0.85, 0.3)))
+GHOST_RGB, GHOST_ALPHA = GHOST_COLOURS[0][1], 0.5      # world-frame ghost spheres: one colour, translucent (defaults; the Run tab can change them)
 TABLE_COLOUR = "#f08a24"      # the work table: orange and slightly see-through, so the part and the arm stay visible
 TABLE_OPACITY = 0.45
 TABLE_EDGE = "#3d2200"        # dark outline along the table edges          # reachable but colliding (green = fine, red = not reachable)
@@ -783,6 +786,7 @@ class PartTab(QtWidgets.QWidget):
 
         g = QtWidgets.QGroupBox("3. Part")
         f = QtWidgets.QFormLayout(g)
+        self._scale_base = self._scale_live = None   # live Scale: the unscaled STL and the scaled copy in use
         self.shape = QtWidgets.QComboBox()
         self.shape.currentIndexChanged.connect(self._on_shape)
         b_open = QtWidgets.QPushButton("Open STL...")
@@ -795,6 +799,21 @@ class PartTab(QtWidgets.QWidget):
         b_clear.clicked.connect(self._clear_table)
         row.addWidget(b_clear)
         f.addRow(row)
+        self.part_scale = spin(5, 1000, 100.0, 5.0, " %", 0)
+        self.part_scale.setToolTip("Scales the chosen STL in all three directions, about the file origin (the base stays on z = 0). The part "
+                                   "updates as the value changes: a copy <name>_x<factor>.stl is written in data/shapes and used as the part, "
+                                   "and the original is never changed. 100 % returns to the original. Slice again afterwards.")
+        self._scale_timer = QtCore.QTimer(self)
+        self._scale_timer.setSingleShot(True)
+        self._scale_timer.setInterval(250)         # wait for the typing / arrow clicks to settle
+        self._scale_timer.timeout.connect(self._scale_part)
+        self.part_scale.valueChanged.connect(lambda _v: self._scale_timer.start())
+        self.scale_info = QtWidgets.QLabel("")
+        self.scale_info.setWordWrap(True)
+        row_sc = QtWidgets.QHBoxLayout()
+        row_sc.addWidget(self.part_scale, 1)
+        f.addRow("Scale", row_sc)
+        f.addRow(self.scale_info)
         self.layer_h = spin(0.5, 50, 3.0, 0.5, " mm", 1)
         self.bead_w = spin(1, 50, 6.0, 0.5, " mm", 1)
         f.addRow("Layer height", self.layer_h)
@@ -957,6 +976,45 @@ class PartTab(QtWidgets.QWidget):
                 self.shape.addItem(os.path.basename(path), path)
             self.shape.setCurrentIndex(self.shape.findData(path))
 
+    def _scale_part(self):
+        """Use a scaled copy of the part chosen before scaling began, as the Scale value changes (the original is never changed)."""
+        base = self._scale_base or self.shape.currentData()
+        if not base:
+            self.scale_info.setText("choose a part first")
+            self.scale_info.setStyleSheet("color:%s" % AMBER)
+            return
+        factor = self.part_scale.value() / 100.0
+        old = self._scale_live
+        try:
+            path = base if abs(factor - 1.0) < 1e-9 else stlscale.scale_file(base, factor)
+            size = stlscale.size_mm(path)
+        except (ValueError, OSError) as e:
+            self.scale_info.setText(str(e))
+            self.scale_info.setStyleSheet("color:%s" % RED)
+            return
+        self._scale_base = base
+        self._scale_live = None if path == base else path
+        if self.shape.findData(path) < 0:
+            self.shape.addItem(os.path.basename(path), path)
+        if self.shape.currentData() == path:
+            self._on_shape(0)
+        else:
+            self.shape.setCurrentIndex(self.shape.findData(path))
+        if old and old != path:                                 # drop the previous live copy unless it was sliced
+            i = self.shape.findData(old)
+            if i >= 0:
+                self.shape.blockSignals(True)
+                self.shape.removeItem(i)
+                self.shape.blockSignals(False)
+            if not os.path.isfile(backend.contract_path_for(old)):
+                try:
+                    os.remove(old)
+                except OSError:
+                    pass
+        self.scale_info.setText("%s: %.0f x %.0f x %.0f mm. Press Slice." % (os.path.basename(path), size[0], size[1], size[2]))
+        self.scale_info.setStyleSheet("color:%s" % GREEN)
+        self.log("scaled %s by %.0f %% -> %s" % (os.path.basename(base), factor * 100, os.path.basename(path)))
+
     def _preview_touch(self, _=None):
         self._prim_touched = True
         self._preview()
@@ -1028,6 +1086,12 @@ class PartTab(QtWidgets.QWidget):
 
     def _on_shape(self, _):
         path = self.shape.currentData()
+        if path != self._scale_live and path != self._scale_base:        # a different part: the scale starts again from 100 %
+            self._scale_base = self._scale_live = None
+            self.part_scale.blockSignals(True)
+            self.part_scale.setValue(100.0)
+            self.part_scale.blockSignals(False)
+            self.scale_info.setText("")
         self._prim_touched = False
         self._preview()
         if not path:
@@ -1968,6 +2032,35 @@ class RunTab(QtWidgets.QWidget):
         self.sphere_mode.currentIndexChanged.connect(lambda _i: settings.save({"sphere_mode": self.sphere_mode.currentData()}))
         r_sph.addWidget(self.sphere_mode, 1)
         v.addLayout(r_sph)
+        self.ghost_cb = QtWidgets.QCheckBox("Also drop single-colour ghost spheres that stay in the world frame (to see how far the table moved)")
+        self.ghost_cb.setToolTip("Only with \"ride on the table\" and a sliding table. Each deposit also leaves a translucent grey sphere at the "
+                                 "tip's world position, which does not move with the table. Compare them with the coloured spheres that ride on "
+                                 "the part. Choose before starting a run.")
+        self.ghost_cb.setChecked(bool(settings.load().get("sphere_ghosts", True)))
+        self.ghost_cb.toggled.connect(lambda b: settings.save({"sphere_ghosts": bool(b)}))
+        v.addWidget(self.ghost_cb)
+        r_gh = QtWidgets.QHBoxLayout()
+        self.ghost_lbl = QtWidgets.QLabel("Ghost colour:")
+        self.ghost_colour = QtWidgets.QComboBox()
+        for name, rgb in GHOST_COLOURS:
+            self.ghost_colour.addItem(name, rgb)
+        self.ghost_colour.setCurrentIndex(max(0, self.ghost_colour.findText(settings.load().get("ghost_colour", GHOST_COLOURS[0][0]))))
+        self.ghost_colour.currentTextChanged.connect(lambda t: settings.save({"ghost_colour": t}))
+        self.ghost_alpha_lbl = QtWidgets.QLabel("opacity:")
+        self.ghost_alpha = QtWidgets.QDoubleSpinBox()
+        self.ghost_alpha.setRange(0.1, 1.0)
+        self.ghost_alpha.setSingleStep(0.1)
+        self.ghost_alpha.setDecimals(2)
+        self.ghost_alpha.setValue(float(settings.load().get("ghost_alpha", GHOST_ALPHA)))
+        self.ghost_alpha.setToolTip("1.0 = solid, 0.1 = almost invisible. Applies to the next run (spheres already drawn keep their look).")
+        self.ghost_alpha.valueChanged.connect(lambda x: settings.save({"ghost_alpha": float(x)}))
+        for w in (self.ghost_lbl, self.ghost_colour, self.ghost_alpha_lbl, self.ghost_alpha):
+            r_gh.addWidget(w)
+        r_gh.addStretch(1)
+        v.addLayout(r_gh)
+        self.ghost_cb.toggled.connect(lambda b: [w.setEnabled(b) for w in (self.ghost_colour, self.ghost_alpha)])
+        self.ghost_colour.setEnabled(self.ghost_cb.isChecked())
+        self.ghost_alpha.setEnabled(self.ghost_cb.isChecked())
         self.plan_status = QtWidgets.QLabel("")
         self.plan_status.setWordWrap(True)
         v.addWidget(self.plan_status)
@@ -1996,6 +2089,7 @@ class RunTab(QtWidgets.QWidget):
         self._job_running, self.tracker = False, None
         self.plan = SimProcess()
         self.markers = gzmarkers.GzMarkers()
+        self.ghosts = gzmarkers.GzMarkers(ns="print_ghost", alpha=self.ghost_alpha.value())
 
         g = QtWidgets.QGroupBox("Record the run")
         self.rec_box = g
@@ -2050,7 +2144,7 @@ class RunTab(QtWidgets.QWidget):
     def _apply_run_type(self):
         """Show only what the chosen run type needs, and set the scene options (table, servo) from it. The widgets stay as the state."""
         rt = self.run_type.currentData()
-        for w in (self.slide_lbl, self.slide_on, self.slide_box, self.servo_box, self.sph_lbl, self.sphere_mode):
+        for w in (self.slide_lbl, self.slide_on, self.slide_box, self.servo_box, self.sph_lbl, self.sphere_mode, self.ghost_cb, self.ghost_lbl, self.ghost_colour, self.ghost_alpha_lbl, self.ghost_alpha):
             w.setVisible(rt == "servo")
         for w in (self.quick_lbl, self.b_jcompute, self.b_jrun, self.b_jstop, self.job_bar, self.job_label):
             w.setVisible(rt == "quick")
@@ -2545,8 +2639,11 @@ class RunTab(QtWidgets.QWidget):
         st = self.state
         self.markers.stop()
         self.markers = gzmarkers.GzMarkers(diameter=self.j_dia.value() / 1000.0)
+        self.ghosts.stop()
+        self.ghosts = gzmarkers.GzMarkers(diameter=self.j_dia.value() / 1000.0, ns="print_ghost", alpha=self.ghost_alpha.value())
         if self.markers.available:
             self.markers.clear()
+            self.ghosts.clear()
         else:
             self.log("gz command not found: no spheres will be shown")
         self.tracker = deposit.DepositTracker(st.contract, st.world_transform(), self.j_first.value(), self.j_count.value(),
@@ -2601,6 +2698,7 @@ class RunTab(QtWidgets.QWidget):
     def _job_clear(self):
         if self.markers.available:
             self.markers.clear()
+            self.ghosts.clear()
         if self.tracker is not None:
             self.tracker.reset()
         self._draw_progress(force=True)
@@ -2636,6 +2734,8 @@ class RunTab(QtWidgets.QWidget):
         self.markers.shift(d)
         if hit is not None:
             self.markers.add(mark, tr.colour(hit[1]))
+            if shift is not None and self.sphere_mode.currentData() == "ride" and self.ghost_cb.isChecked():
+                self.ghosts.add(tip, self.ghost_colour.currentData())               # same deposit, but left in the world frame, one colour
         self._draw_progress()
 
     def _draw_progress(self, force=False):
@@ -2809,6 +2909,7 @@ class RunTab(QtWidgets.QWidget):
         """Called when the window closes: do not leave the simulation running behind the GUI."""
         self.timer.stop()
         self.markers.stop()
+        self.ghosts.stop()
         if self.plan.running:
             self.plan.stop()
         if self.sim.running:

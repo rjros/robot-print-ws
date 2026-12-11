@@ -1,0 +1,38 @@
+{
+  "feedforward": true,
+  "slide": "width",
+  "sphere_mode": "ride",
+  "path_mode": true,
+  "layers": [
+    0,
+    10
+  ],
+  "standoff_mm": 30.0,
+  "mocap_latency_ms": 0.0,
+  "layer_hop": false,
+  "speeds": {
+    "print_mm_s": 0.0,
+    "travel_mm_s": 45.0,
+    "vmax_mm_s": 100.0,
+    "joint_vmax": 0.8,
+    "gain": 4.0
+  },
+  "jog_program": "1:100@33s, 4:-100@75s",
+  "started": "2026-12-11 17:15:26",
+  "name": "EX2_Step",
+  "reason": "path finished",
+  "rows": 13524,
+  "plot_error": null,
+  "rms_mm": 0.642,
+  "max_mm": 4.943,
+  "rms_xyz_mm": [
+    0.457,
+    0.31,
+    0.328
+  ],
+  "max_abs_xyz_mm": [
+    1.04,
+    1.25,
+    4.927
+  ]
+}

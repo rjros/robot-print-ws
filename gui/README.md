@@ -27,7 +27,7 @@ Start it from the ROS shell with the xArm workspace sourced:
     env_xarm
     source ~/melfa_ws/install/setup.zsh        # melfa_description (MELFA arm meshes); skip if you only use the xArm
     source ~/venvs/print_gui_ros/bin/activate
-    export QT_API=pyside6
+    export QT_API=pyside6        # not needed any more: print_gui sets it itself (an explicit value still wins)
     cd ~/robot_print_ws/gui && python -m print_gui
 
 The launch command is editable in the tab and is remembered in `gui/settings.json`. Stop simulation sends Ctrl+C to the
@@ -215,3 +215,10 @@ Run tab, "Spheres on a sliding table": **ride on the table** keeps each sphere i
 **stay where they were dropped** places it at the tip's world position and leaves it there. Deposits are detected in the table frame in both
 modes (the deposit points move with the table), so the choice only changes where the sphere is drawn. Pick the mode before the run; the
 choice is remembered between sessions. With a fixed table both modes look the same.
+
+**Ghost spheres.** With "ride on the table", the checkbox "Also drop single-colour ghost spheres that stay in the world frame" (on by default)
+leaves a second, translucent light-grey sphere at the tip's world position for every deposit, in its own marker namespace (`print_ghost`).
+The coloured spheres follow the table, the ghosts stay where the tip was, so the gap between the two is how far the table moved. Ghosts
+need a sliding table and are cleared together with the spheres. The colour (light grey, white, dark grey, black, cyan, magenta, yellow, green) and the opacity (0.1 to 1.0, default 0.5) are set in the row under the checkbox; both apply to the next run and are remembered.
+
+**Scaling a part.** On the Part tab, the "Scale" box (in %) rescales the chosen STL live: the part in the 3D view updates as the value changes. Each value writes a scaled copy (all three directions, about the file origin, so a base on z = 0 stays there) into `data/shapes/` as `<name>_x<factor>.stl` and uses it as the part; the original is never changed, 100 % returns to it, and choosing another part starts again from 100 %. The previous copy is deleted when the value changes, unless you already sliced it. Press Slice once the size is right. Binary and ASCII STL files are both read; the copy is written as ASCII.

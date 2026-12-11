@@ -11,7 +11,7 @@ bench:
     part_x: 0.0
     part_y: 0.0
     part_yaw_deg: 0.0
-    part_z: 0.02
+    part_z: 0.01
     max_part_height: 0.0
     table_collision: false
     allow_outside_table: false

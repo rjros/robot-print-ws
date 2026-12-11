@@ -1,0 +1,39 @@
+# print setup: arm, tool, table, placement and part (saved by the GUI)
+version: 1
+robot: rv4frl
+joints:
+  rv4frl_joint_1: 0.09065952152013779
+  rv4frl_joint_2: 1.0879881381988525
+  rv4frl_joint_3: 1.2405619621276855
+  rv4frl_joint_4: 5.215727405527559e-09
+  rv4frl_joint_5: 0.8130410313606262
+  rv4frl_joint_6: 0.09065953642129898
+tool:
+  link_radius: 0.005
+  body_radius: 0.005
+  nozzle_radius: 0.001
+  nozzle_length: 0.005
+  margin: 0.0005
+bench:
+  table_length: 0.5
+  table_width: 0.4
+  table_height: 0.1
+  table_x: 0.5
+  table_y: 0.0
+  table_yaw_deg: 0.0
+  table_margin: 0.02
+  floor_z: 0.0
+  part_x: 0.0
+  part_y: 0.0
+  part_yaw_deg: 0.0
+  part_z: 0.02
+  max_part_height: 0.0
+  table_collision: true
+  allow_outside_table: false
+part:
+  stl: data/shapes/curved_wall_s.stl
+  contract: null
+slicer:
+  layer_height_mm: 9.5
+  bead_width_mm: 8.0
+  point_spacing_mm: 4.0

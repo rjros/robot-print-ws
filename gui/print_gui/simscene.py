@@ -8,6 +8,7 @@ import dataclasses
 import json
 import math
 import os
+import shlex
 
 from print_gui import backend, paths
 
@@ -201,17 +202,17 @@ def launch_command(directory, profile, slide=False, servo=False, servo_ff=True, 
     """The Run tab command that starts Gazebo with this scene: print_sim sim.launch.py for the xArm, rv4frl_sim.launch.py for the MELFA
     RV-4FRL; both take the same sliding-table and servo arguments."""
     if "rv4frl" in str(profile.get("name", "")).lower():
-        cmd = "ros2 launch print_sim rv4frl_sim.launch.py mode:=gazebo scene:=%s" % directory
+        cmd = "ros2 launch print_sim rv4frl_sim.launch.py mode:=gazebo scene:=%s" % shlex.quote(directory)
     else:
         cmd = "ros2 launch print_sim sim.launch.py scene:=%s dof:=%d add_gripper:=%s" % (
-            directory, len(profile["joint_names"]), "true" if profile.get("gripper_joint") else "false")
+            shlex.quote(directory), len(profile["joint_names"]), "true" if profile.get("gripper_joint") else "false")
     if slide:
         cmd += " slide_profile:=off"
         if servo:
             cmd += " servo:=true servo_feedforward:=%s servo_point_z:=%g" % ("true" if servo_ff else "false", servo_z)
             if servo_path:   # (contract json, first layer, layer count): follow the print path instead of holding one point
                 cmd += " servo_contract:=%s servo_bench:=%s servo_first_layer:=%d servo_layer_count:=%d" % (
-                    servo_path[0], os.path.join(directory, "bench.yaml"), servo_path[1], servo_path[2])
+                    shlex.quote(servo_path[0]), shlex.quote(os.path.join(directory, "bench.yaml")), servo_path[1], servo_path[2])
     return cmd   # a sliding table is driven from the GUI, not by the table_slide node
 
 
@@ -224,5 +225,5 @@ def trajectory_duration(current, target, speed=0.4, minimum=3.0):
 def plan_command(scene_dir, contract_path, first_layer=0, n_layers=0, execute=True):
     """MoveIt run of the print: plan_node (+ the print_viz scene markers) against the move_group that print_sim started."""
     return ("ros2 launch print_plan print_plan.launch.py contract:=%s bench:=%s execute:=%s start_layer:=%d max_layers:=%d "
-            "close_gripper:=true use_sim_time:=true" % (contract_path, os.path.join(scene_dir, "bench.yaml"),
+            "close_gripper:=true use_sim_time:=true" % (shlex.quote(contract_path), shlex.quote(os.path.join(scene_dir, "bench.yaml")),
                                                        "true" if execute else "false", first_layer, n_layers))
